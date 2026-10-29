@@ -17,10 +17,7 @@
 .fact dt,
 .footer-meta,
 .case-kicker {
-  font:
-    400 0.69rem/1.6 Consolas,
-    "Courier New",
-    monospace;
+  font: 400 0.69rem/1.6 var(--font-mono);
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -138,9 +135,7 @@ button {
   justify-content: space-between;
   margin-top: 0.6rem;
   color: var(--color-muted);
-  font:
-    0.66rem Consolas,
-    monospace;
+  font: 0.66rem var(--font-mono);
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -156,7 +151,7 @@ button {
   width: 0.4rem;
   height: 0.4rem;
   border-radius: 50%;
-  background: #4c6a46;
+  background: var(--cobalt);
   flex: none;
 }
 .facts-grid {
@@ -278,9 +273,7 @@ button {
   gap: 0.4rem 0.8rem;
 }
 .stack-list li {
-  font:
-    0.69rem/1.8 Consolas,
-    monospace;
+  font: 0.69rem/1.8 var(--font-mono);
   color: var(--color-muted);
 }
 .stack-list li:not(:last-child)::after {
@@ -296,9 +289,7 @@ button {
   padding-top: 1rem;
   border-top: 1px solid var(--color-line);
   color: var(--color-muted);
-  font:
-    0.69rem/1.6 Consolas,
-    monospace;
+  font: 0.69rem/1.6 var(--font-mono);
 }
 .expertise-grid {
   display: grid;
@@ -324,9 +315,7 @@ button {
   flex-direction: column;
   gap: 0.3rem;
   margin-top: 1.4rem;
-  font:
-    0.68rem/1.7 Consolas,
-    monospace;
+  font: 0.68rem/1.7 var(--font-mono);
   color: var(--color-muted);
 }
 .focus-list li::before {
@@ -340,9 +329,7 @@ button {
 }
 .about-aside {
   color: var(--color-muted);
-  font:
-    0.7rem/1.7 Consolas,
-    monospace;
+  font: 0.7rem/1.7 var(--font-mono);
 }
 .about-copy {
   max-width: 42rem;
@@ -604,7 +591,7 @@ button {
     margin-bottom: 2rem;
   }
   .section-heading h2 {
-    font-size: 2.5rem;
+    font-size: clamp(1.6rem, 8.5vw, 2.5rem);
   }
   .section-heading p {
     font-size: 0.9rem;

@@ -15,7 +15,7 @@ test("content remains readable without JavaScript", async ({ browser }) => {
   await context.close();
 });
 
-test("respects reduced motion, pause, and keyboard skip navigation", async ({ page }) => {
+test("respects reduced motion and keyboard skip navigation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator("main h1")).toBeVisible();
@@ -25,12 +25,10 @@ test("respects reduced motion, pause, and keyboard skip navigation", async ({ pa
   await expect(page.locator("main")).toBeFocused();
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
   await expect(page.locator("iframe, canvas")).toHaveCount(0);
-  await page.getByRole("button", { name: "Change design theme" }).click();
-  await expect(page.getByRole("button", { name: "Reduced motion enabled" })).toBeDisabled();
+  const backdropOrbit = page.locator(".y2k-backdrop .y2k-orbit");
+  await expect(backdropOrbit).toHaveCSS("animation-name", "none");
+
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.getByRole("button", { name: "Pause motion" }).click();
-  await page.keyboard.press("Escape");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-motion", "paused");
-  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+  await expect(backdropOrbit).not.toHaveCSS("animation-name", "none");
 });

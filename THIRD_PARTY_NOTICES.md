@@ -16,6 +16,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ThreeUI also ships third-party and font notices in its npm package. See `ASSET-LICENSES.md`, `FONT-LICENSES.md`, and `THIRD_PARTY_NOTICES.md` inside that package for details.
 
+## Space Mono
+
+This project self-hosts the Space Mono typeface through `@fontsource/space-mono@5.3.0` from <https://fontsource.org/fonts/space-mono>. The font files are bundled into the static build; no external font request is made.
+
+Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1. The full license text ships as `LICENSE` inside the `@fontsource/space-mono` package and is available with a FAQ at <https://openfontlicense.org>.
+
 ## Simple Icons
 
 This project uses selected SVG path data from `simple-icons@16.30.0`, available from <https://simpleicons.org> under CC0-1.0.

@@ -1,0 +1,15 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg class:list={["y2k-dove", className]} viewBox="0 0 64 40" aria-hidden="true" focusable="false">
+  <path
+    d="M62 15 56 13c-1.6-2.8-6-3.2-8-.4-1.6 2.2-4 4-7.6 4.6C38 11 33 5 24 1.5l3.4 5.2-5.6-1 4.4 4.8-5.4.2 5 4.2c-4 2.6-10 3.6-16 2.6L1 13.5l4.4 7.2L0 25.5h12c8 5 20 5.6 30 .4 6-3 11-6.4 14.6-9.6z"
+    fill="currentColor"
+  ></path>
+  <path d="M40 18.5c4-6 10-13 22-17.5-3.6 4.6-5 8.6-5.2 12.4L48.4 18z" fill="currentColor"></path>
+</svg>

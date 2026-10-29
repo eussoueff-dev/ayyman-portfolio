@@ -10,9 +10,7 @@
 }
 .toolkit dt {
   color: var(--color-muted);
-  font:
-    0.68rem/1.8 Consolas,
-    monospace;
+  font: 0.68rem/1.8 var(--font-mono);
 }
 .toolkit dd {
   display: flex;

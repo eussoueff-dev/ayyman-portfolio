@@ -34,18 +34,39 @@
 }
 @layer base {
   :root {
-    --paper: #f4f1ea;
-    --color-ink: #272923;
-    --color-muted: #62635a;
-    --color-dim: #6b6b60;
-    --color-accent: #9d3e2b;
-    --color-accent-bright: var(--color-accent);
-    --color-surface: #eae6dc;
-    --color-line: #cfcec3;
-    --color-line-strong: #8b8c7e;
-    --heading-font: Georgia, "Times New Roman", serif;
+    --cobalt: #001aff;
+    --black: #000;
+    --white: #fff;
+    --slate: #111;
+    --paper: var(--white);
+    --color-ink: var(--black);
+    --color-muted: rgba(0, 0, 0, 0.72);
+    --color-dim: rgba(0, 0, 0, 0.72);
+    --color-accent: var(--cobalt);
+    --color-accent-bright: var(--cobalt);
+    --color-surface: var(--white);
+    --color-line: rgba(0, 0, 0, 0.24);
+    --color-line-strong: var(--black);
+    --font-mono: "Space Mono", "Courier New", monospace;
+    --font-display: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Helvetica Neue", Arial, sans-serif;
+    --heading-font: var(--font-display);
+    --z-0: 0;
+    --z-10: 10;
+    --z-20: 20;
+    --z-30: 30;
+    --halftone: radial-gradient(circle, var(--black) 0 1px, transparent 1.6px);
+    --halftone-light: radial-gradient(circle, var(--white) 0 1px, transparent 1.6px);
+    --halftone-size: 10px 10px;
+    --checker: conic-gradient(
+      var(--black) 0 25%,
+      var(--white) 0 50%,
+      var(--black) 0 75%,
+      var(--white) 0
+    );
+    --checker-size: 16px 16px;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: var(--font-body);
     color: var(--color-ink);
     background: var(--paper);
     font-synthesis: none;
@@ -66,12 +87,12 @@
     cursor: pointer;
   }
   ::selection {
-    color: var(--paper);
-    background: var(--color-accent);
+    color: var(--white);
+    background: var(--cobalt);
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 5px;
+    outline: 3px solid var(--cobalt);
+    outline-offset: 3px;
   }
   h1,
   h2,
@@ -82,10 +103,11 @@
     position: fixed;
     left: 1rem;
     top: 1rem;
-    z-index: 100;
+    z-index: var(--z-30);
     padding: 0.7rem 1rem;
-    background: var(--color-ink);
-    color: var(--paper);
+    background: var(--cobalt);
+    color: var(--white);
+    font-family: var(--font-mono);
     transform: translateY(-200%);
   }
   .skip-link:focus {
@@ -131,27 +153,20 @@
     transform: none;
   }
 }
-html[data-motion="paused"] {
-  scroll-behavior: auto;
-}
-html[data-motion="paused"] *,
-html[data-motion="paused"] *::before,
-html[data-motion="paused"] *::after {
-  animation: none !important;
-  transition: none !important;
-}
-html[data-motion="paused"] [data-reveal] {
-  opacity: 1;
-  transform: none;
-}
 @media (forced-colors: active) {
   :root {
+    --cobalt: LinkText;
+    --black: CanvasText;
+    --white: Canvas;
+    --slate: CanvasText;
     --paper: Canvas;
     --color-ink: CanvasText;
     --color-muted: CanvasText;
     --color-dim: CanvasText;
     --color-accent: LinkText;
+    --color-accent-bright: LinkText;
     --color-line: CanvasText;
+    --color-line-strong: CanvasText;
     --color-surface: Canvas;
   }
   :focus-visible {

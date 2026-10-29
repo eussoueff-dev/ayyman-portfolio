@@ -60,7 +60,7 @@ test("stays usable within narrow and short mobile viewports", async ({ page }) =
       .filter((element) => {
         const style = window.getComputedStyle(element);
         const bounds = element.getBoundingClientRect();
-        const belongsToBackdrop = Boolean(element.closest(".visual-backdrop, .static-backdrop"));
+        const belongsToBackdrop = Boolean(element.closest(".y2k-decor"));
 
         return (
           !belongsToBackdrop &&

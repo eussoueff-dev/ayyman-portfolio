@@ -1,0 +1,52 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class:list={["y2k-orbit", className]}
+  viewBox="0 0 400 400"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle cx="200" cy="200" r="150" vector-effect="non-scaling-stroke"></circle>
+  <ellipse
+    cx="200"
+    cy="200"
+    rx="190"
+    ry="58"
+    transform="rotate(-24 200 200)"
+    vector-effect="non-scaling-stroke"
+  ></ellipse>
+  <ellipse
+    cx="200"
+    cy="200"
+    rx="170"
+    ry="92"
+    transform="rotate(38 200 200)"
+    vector-effect="non-scaling-stroke"
+  ></ellipse>
+  <ellipse
+    cx="200"
+    cy="200"
+    rx="120"
+    ry="186"
+    transform="rotate(-62 200 200)"
+    stroke-dasharray="2 6"
+    vector-effect="non-scaling-stroke"
+  ></ellipse>
+  <circle
+    cx="390"
+    cy="200"
+    r="5"
+    fill="currentColor"
+    transform="rotate(-24 200 200)"
+    vector-effect="non-scaling-stroke"
+  ></circle>
+</svg>

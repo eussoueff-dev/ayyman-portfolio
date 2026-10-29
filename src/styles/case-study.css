@@ -62,9 +62,7 @@
   color: var(--color-accent);
 }
 .case-status {
-  font:
-    0.65rem Consolas,
-    monospace;
+  font: 0.65rem var(--font-mono);
   color: var(--color-muted);
   text-transform: uppercase;
 }
@@ -81,9 +79,7 @@
   border-top: 1px solid var(--color-line);
 }
 .case-fact dt {
-  font:
-    0.62rem/1.7 Consolas,
-    monospace;
+  font: 0.62rem/1.7 var(--font-mono);
   text-transform: uppercase;
   color: var(--color-muted);
 }
@@ -136,9 +132,7 @@
   padding-left: 15rem;
 }
 .case-next__label {
-  font:
-    0.68rem Consolas,
-    monospace;
+  font: 0.68rem var(--font-mono);
   color: var(--color-muted);
   text-transform: uppercase;
 }

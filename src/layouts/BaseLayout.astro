@@ -1,7 +1,11 @@
 ---
 import { SITE_META } from "../lib/site-meta";
+import OrbitRings from "../components/y2k/OrbitRings.astro";
+import Sparkle from "../components/y2k/Sparkle.astro";
+import "@fontsource/space-mono/400.css";
+import "@fontsource/space-mono/700.css";
 import "../styles/global.css";
-import "../styles/themes.css";
+import "../styles/y2k.css";
 interface Props {
   title?: string;
   description?: string;
@@ -12,7 +16,7 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE_META.canonicalUrl);
 ---
 
 <!doctype html>
-<html lang="en" data-theme="typography">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -20,26 +24,18 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE_META.canonicalUrl);
     <link rel="canonical" href={canonicalUrl} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    <script is:inline>
-      try {
-        const theme = localStorage.getItem("portfolio-theme");
-        if (
-          ["typography", "minimalism", "brutalism", "experimentalism", "maximalism"].includes(theme)
-        ) {
-          document.documentElement.dataset.theme = theme;
-        }
-        if (localStorage.getItem("portfolio-motion") === "paused") {
-          document.documentElement.dataset.motion = "paused";
-        }
-      } catch {
-        /* Storage can be unavailable in private browsing. */
-      }
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">
       Skip to content
     </a>
+    <div class="y2k-backdrop y2k-decor" aria-hidden="true">
+      <span class="y2k-backdrop__field halftone"></span>
+      <OrbitRings class="y2k-backdrop__orbit" />
+      <Sparkle class="y2k-backdrop__sparkle y2k-backdrop__sparkle--one" size={44} />
+      <Sparkle class="y2k-backdrop__sparkle y2k-backdrop__sparkle--two" size={22} />
+      <span class="y2k-backdrop__strip checker"></span>
+    </div>
     <div class="site-shell">
       <slot />
     </div>
