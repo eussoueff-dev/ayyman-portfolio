@@ -1,6 +1,14 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-const ROUTES = ["/", "/work/autoconstruct/", "/work/miss-compete/"] as const;
+import { CASE_STUDIES } from "../src/data/case-studies";
+import { PORTFOLIO } from "../src/data/portfolio";
+
+const ROUTES = ["/", "/work/autoconstruct/", "/work/miss-compete/", "/resume/"] as const;
+
+const missingText = async (page: Page, expected: readonly string[]) => {
+  const text = await page.evaluate(() => (document.body.textContent ?? "").replace(/\s+/g, " "));
+  return expected.filter((value) => !text.includes(value.replace(/\s+/g, " ").trim()));
+};
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -98,11 +106,14 @@ test("Space Mono micro-copy", async ({ page }) => {
     });
     expect(loaded, route).toEqual([true, true]);
 
-    const microCopy = [
-      ".site-nav__links a",
-      ".section-heading__meta",
-      route === "/" ? ".eyebrow" : ".case-kicker",
-    ];
+    const microCopy =
+      route === "/resume/"
+        ? [".site-nav__links a", ".resume-kicker"]
+        : [
+            ".site-nav__links a",
+            ".section-heading__meta",
+            route === "/" ? ".eyebrow" : ".case-kicker",
+          ];
     for (const selector of microCopy) {
       await expect(page.locator(selector).first(), `${route} ${selector}`).toHaveCSS(
         "font-family",
@@ -146,5 +157,99 @@ test("home graphics", async ({ page }) => {
   await expect(facts).toHaveCount(4);
   for (const fact of await facts.all()) {
     await expect(fact).toBeVisible();
+  }
+});
+
+test("case study and résumé graphics", async ({ page }) => {
+  await page.goto("/work/autoconstruct/");
+  for (const selector of [
+    ".glitch-portrait__bars",
+    "svg.y2k-orbit",
+    ".cobalt-banner",
+    ".typewriter-card",
+  ]) {
+    expect(await page.locator(selector).count(), `autoconstruct ${selector}`).toBeGreaterThan(0);
+  }
+
+  await page.goto("/resume/");
+  for (const selector of ["svg.y2k-orbit", "svg.y2k-sparkle"]) {
+    expect(await page.locator(selector).count(), `resume ${selector}`).toBeGreaterThan(0);
+  }
+  await page.emulateMedia({ media: "print" });
+  const visibleDecor = await page
+    .locator(".y2k-decor")
+    .evaluateAll((elements) =>
+      elements
+        .filter((element) => element.getClientRects().length > 0)
+        .map((element) => element.getAttribute("class")),
+    );
+  expect(visibleDecor).toEqual([]);
+  expect(await page.locator(".y2k-decor").count()).toBeGreaterThan(0);
+});
+
+test("renders all data-file content", async ({ page }) => {
+  const { profile } = PORTFOLIO;
+  const home = [
+    ...profile.name.split(" "),
+    profile.title,
+    profile.tagline,
+    profile.availability,
+    profile.location,
+    profile.studyStatus,
+    ...profile.biography,
+    ...PORTFOLIO.facts.flatMap((fact) => [fact.label, fact.value]),
+    ...PORTFOLIO.expertise.flatMap((area) => [
+      area.number,
+      area.title,
+      area.summary,
+      ...area.focus,
+    ]),
+    ...PORTFOLIO.featuredProjects.flatMap((project) => [
+      project.title,
+      project.type,
+      project.status,
+      project.role,
+      project.summary,
+      ...project.stack,
+    ]),
+    ...PORTFOLIO.education.flatMap((entry) => [
+      entry.period,
+      entry.title,
+      entry.organization,
+      entry.description,
+    ]),
+    ...PORTFOLIO.achievements.flatMap((entry) => [
+      entry.title,
+      entry.organization,
+      entry.description,
+    ]),
+    ...PORTFOLIO.now.flatMap((entry) => [entry.number, entry.title, entry.description]),
+    PORTFOLIO.links.email.replace("mailto:", ""),
+  ];
+  await page.goto("/");
+  expect(await missingText(page, home), "/").toEqual([]);
+
+  for (const study of CASE_STUDIES) {
+    const expected = [
+      study.title,
+      study.type,
+      study.status,
+      study.role,
+      study.intro,
+      study.repositoryNote,
+      study.mark,
+      ...study.links.map((link) => link.label),
+      ...study.facts.flatMap((fact) => [fact.label, fact.value]),
+      ...study.stack,
+      ...study.sections.flatMap((section) => [
+        section.number,
+        section.eyebrow,
+        section.heading,
+        ...section.paragraphs,
+        ...("bullets" in section ? section.bullets : []),
+      ]),
+    ];
+    await page.goto(study.href);
+    expect(await missingText(page, expected), study.href).toEqual([]);
   }
 });

@@ -1,6 +1,14 @@
 import { chromium } from "@playwright/test";
 import { copyFile, mkdir, readFile } from "node:fs/promises";
-import { resolve, sep } from "node:path";
+import { extname, resolve, sep } from "node:path";
+
+const CONTENT_TYPES = {
+  ".css": "text/css",
+  ".woff2": "font/woff2",
+  ".woff": "font/woff",
+  ".svg": "image/svg+xml",
+  ".webp": "image/webp",
+};
 
 // Render the existing print stylesheet without a server or external network requests.
 const root = resolve("dist");
@@ -21,7 +29,7 @@ try {
     }
     try {
       const body = await readFile(path);
-      const contentType = path.endsWith(".css") ? "text/css" : "text/html";
+      const contentType = CONTENT_TYPES[extname(path)] ?? "text/html";
       await route.fulfill({ body, contentType });
     } catch {
       await route.fulfill({ status: 404, body: "Not found" });

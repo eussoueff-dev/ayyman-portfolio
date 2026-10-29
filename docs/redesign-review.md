@@ -1,3 +1,5 @@
+> This file records the superseded 2026-10-21 editorial redesign. The current design is described in [design-themes.md](design-themes.md).
+
 # Editorial portfolio redesign — 2026-10-21
 
 ## Codebase inspection

@@ -3,6 +3,11 @@ import type { GetStaticPaths } from "astro";
 
 import SectionHeading from "../../components/SectionHeading.astro";
 import SiteNav from "../../components/SiteNav.astro";
+import Dove from "../../components/y2k/Dove.astro";
+import GlitchPortrait from "../../components/y2k/GlitchPortrait.astro";
+import OrbitRings from "../../components/y2k/OrbitRings.astro";
+import Sparkle from "../../components/y2k/Sparkle.astro";
+import profilePicture from "../../assets/identity/ayyman-profile.jpeg";
 import { CASE_STUDIES, type CaseStudy } from "../../data/case-studies";
 import { NAVIGATION, PORTFOLIO } from "../../data/portfolio";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -39,12 +44,28 @@ const otherStudy = CASE_STUDIES.find((candidate) => candidate.slug !== study.slu
 
       <div class="case-hero__grid">
         <div class="case-hero__copy glass-card" data-reveal="left">
-          <p class="case-kicker">
-            {study.type} · {study.status}
-          </p>
-          <h1 id="case-title">{study.title}</h1>
+          <div class="case-kicker-row">
+            <p class="case-kicker cobalt-banner">
+              {study.type} · {study.status}
+            </p>
+            <span class="case-kicker-row__sparkles y2k-decor" aria-hidden="true">
+              <Sparkle size={22} />
+              <Sparkle size={12} />
+            </span>
+          </div>
+          <div class="case-title">
+            <div class="case-title__orbit y2k-decor" aria-hidden="true">
+              <OrbitRings />
+            </div>
+            <h1 id="case-title">{study.title}</h1>
+          </div>
           <p class="case-role">{study.role}</p>
-          <p class="case-intro">{study.intro}</p>
+          <div class="case-intro-card typewriter-card">
+            <span class="typewriter-card__label" aria-hidden="true">
+              Case file // {study.mark}
+            </span>
+            <p class="case-intro">{study.intro}</p>
+          </div>
           {study.links.length > 0 && (
             <div class="case-actions">
               {study.links.map((link) => (
@@ -64,8 +85,13 @@ const otherStudy = CASE_STUDIES.find((candidate) => candidate.slug !== study.slu
         >
           <div class="case-panel__top">
             <div class="case-mark" aria-hidden="true">
-              {study.mark}
+              <span>{study.mark}</span>
             </div>
+            <GlitchPortrait
+              src={profilePicture}
+              alt="Portrait of Ayyman Eussoueff"
+              variant="stamp"
+            />
             <span class="case-status">{study.status}</span>
           </div>
 
@@ -104,6 +130,9 @@ const otherStudy = CASE_STUDIES.find((candidate) => candidate.slug !== study.slu
           headingId={`${section.id}-heading`}
         />
         <div class="case-section__body glass-card" data-reveal="right">
+          <span class="case-section__label typewriter-card__label" aria-hidden="true">
+            File {section.number} // {section.eyebrow}
+          </span>
           {section.paragraphs.map((paragraph) => (
             <p>{paragraph}</p>
           ))}
@@ -121,6 +150,7 @@ const otherStudy = CASE_STUDIES.find((candidate) => candidate.slug !== study.slu
     {otherStudy && (
       <aside class="case-footer page-container" aria-labelledby="next-case-heading">
         <div class="case-next" data-reveal="scale">
+          <Dove class="case-next__dove y2k-decor" />
           <p class="case-next__label">Next verified case study</p>
           <h2 id="next-case-heading">{otherStudy.title}</h2>
           <a href={otherStudy.href}>

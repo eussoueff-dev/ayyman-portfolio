@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
 for (const width of [320, 390, 768, 1024, 1440]) {
-  test(`editorial layout at ${width}px`, async ({ page }, testInfo) => {
+  test(`Y2K layout at ${width}px`, async ({ page }, testInfo) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.setViewportSize({ width, height: 960 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    for (const path of ["/", "/work/autoconstruct/", "/work/miss-compete/"]) {
+    for (const path of ["/", "/work/autoconstruct/", "/work/miss-compete/", "/resume/"]) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
       for (const image of await page.locator("main img").all()) {
@@ -21,7 +21,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
           .toBe(true);
       }
       await page.evaluate(() => window.scrollTo(0, 0));
-      const name = path === "/" ? "home" : path.split("/")[2];
+      const name = path === "/" ? "home" : path.split("/").filter(Boolean).at(-1);
       const screenshotStyle = "astro-dev-toolbar { display: none !important; }";
       await page.screenshot({
         path: testInfo.outputPath(`${name}-viewport-${width}.png`),
