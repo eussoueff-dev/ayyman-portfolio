@@ -111,3 +111,40 @@ test("Space Mono micro-copy", async ({ page }) => {
     }
   }
 });
+
+test("home graphics", async ({ page }) => {
+  await page.goto("/");
+  for (const selector of [
+    "svg.y2k-orbit",
+    "svg.y2k-sparkle",
+    "svg.y2k-dove",
+    ".glitch-portrait__bars",
+    ".typewriter-card",
+    ".cobalt-banner",
+    ".halftone",
+    ".checker",
+  ]) {
+    expect(await page.locator(selector).count(), selector).toBeGreaterThan(0);
+  }
+
+  const notHidden = await page
+    .locator("svg.y2k-orbit, svg.y2k-sparkle, svg.y2k-dove")
+    .evaluateAll((svgs) =>
+      svgs
+        .filter((svg) => svg.getAttribute("aria-hidden") !== "true")
+        .map((svg) => svg.getAttribute("class")),
+    );
+  expect(notHidden).toEqual([]);
+
+  await expect(page.locator(".glitch-portrait__image").first()).toHaveCSS(
+    "filter",
+    /grayscale\(1\)/,
+  );
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const facts = page.locator(".fact");
+  await expect(facts).toHaveCount(4);
+  for (const fact of await facts.all()) {
+    await expect(fact).toBeVisible();
+  }
+});

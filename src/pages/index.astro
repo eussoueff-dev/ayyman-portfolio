@@ -5,10 +5,15 @@ import puoLogo from "../assets/identity/puo-logo.jpeg";
 import SectionHeading from "../components/SectionHeading.astro";
 import SiteNav from "../components/SiteNav.astro";
 import TechnologyConstellation from "../components/TechnologyConstellation.astro";
+import Dove from "../components/y2k/Dove.astro";
+import GlitchPortrait from "../components/y2k/GlitchPortrait.astro";
+import OrbitRings from "../components/y2k/OrbitRings.astro";
+import Sparkle from "../components/y2k/Sparkle.astro";
 import { NAVIGATION, PORTFOLIO } from "../data/portfolio";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/home.css";
 const emailAddress = PORTFOLIO.links.email.replace("mailto:", "");
+const nameWords = PORTFOLIO.profile.name.split(" ");
 ---
 
 <BaseLayout>
@@ -21,21 +26,36 @@ const emailAddress = PORTFOLIO.links.email.replace("mailto:", "");
   <main id="main-content" tabindex="-1">
     <section class="hero page-container" id="home" aria-labelledby="hero-heading">
       <div class="hero-edition">
+        <Sparkle class="hero-edition__sparkle y2k-decor" size={14} />
         <span>Software engineering / Personal portfolio</span>
         <span>Kuala Lumpur, MY</span>
       </div>
       <div class="hero__layout">
         <div class="hero__content" data-reveal="up">
           <p class="eyebrow">Full-stack development. Cloud foundations.</p>
-          <h1 id="hero-heading" aria-label={PORTFOLIO.profile.name}>
-            {PORTFOLIO.profile.name.split(" ").map((word) => (
-              <span class="name-word" aria-hidden="true">
-                {word}
-              </span>
-            ))}
-          </h1>
+          <div class="hero__title">
+            <span
+              class="shape-block shape-block--checker shape-block--cut hero__shape y2k-decor"
+              aria-hidden="true"
+            ></span>
+            <h1 id="hero-heading" aria-label={PORTFOLIO.profile.name}>
+              {nameWords.map((word, index) => (
+                <span
+                  class:list={["name-word", index === nameWords.length - 1 && "cobalt-banner"]}
+                  aria-hidden="true"
+                >
+                  {word}
+                </span>
+              ))}
+            </h1>
+          </div>
           <p class="hero__role">{PORTFOLIO.profile.title}</p>
-          <p class="hero__tagline">{PORTFOLIO.profile.tagline}</p>
+          <div class="typewriter-card hero__tagline-card">
+            <span class="typewriter-card__label" aria-hidden="true">
+              Transmission
+            </span>
+            <p class="hero__tagline">{PORTFOLIO.profile.tagline}</p>
+          </div>
           <div class="hero__actions">
             <a class="button button--primary" href="#work">
               Explore the work <span aria-hidden="true">↘</span>
@@ -46,33 +66,39 @@ const emailAddress = PORTFOLIO.links.email.replace("mailto:", "");
           </div>
         </div>
         <aside class="profile-panel" aria-label="Profile summary" data-reveal="up">
+          <div class="profile-panel__orbit y2k-decor" aria-hidden="true">
+            <OrbitRings />
+          </div>
           <figure class="profile-panel__portrait-frame">
-            <Image
+            <GlitchPortrait
               src={profilePicture}
               alt="Ayyman Eussoueff in formal attire"
-              class="profile-panel__portrait"
+              variant="hero"
               loading="eager"
               fetchpriority="high"
-              format="webp"
-              quality={92}
-            />
+            >
+              <Sparkle class="profile-panel__sparkle y2k-decor" size={44} />
+            </GlitchPortrait>
             <figcaption class="portrait-caption">
               <span>Ayyman Eussoueff</span>
               <span>01 / Portrait</span>
             </figcaption>
           </figure>
-          <div class="status-row">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>{PORTFOLIO.profile.availability}</span>
+          <Dove class="profile-panel__dove y2k-decor" />
+          <div class="profile-panel__meta">
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>{PORTFOLIO.profile.availability}</span>
+            </div>
+            <dl class="facts-grid">
+              {PORTFOLIO.facts.map((fact) => (
+                <div class="fact">
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <dl class="facts-grid">
-            {PORTFOLIO.facts.map((fact) => (
-              <div class="fact">
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
         </aside>
       </div>
       <div class="hero-bottom">
@@ -128,12 +154,16 @@ const emailAddress = PORTFOLIO.links.email.replace("mailto:", "");
           </article>
         ))}
       </div>
-      <p class="work-note">
+      <p class="work-note typewriter-card">
         Case studies cover context, contribution, architecture, and the limits of each prototype.
       </p>
     </section>
 
-    <section class="section page-container" id="expertise" aria-labelledby="expertise-heading">
+    <section
+      class="section section--slab page-container"
+      id="expertise"
+      aria-labelledby="expertise-heading"
+    >
       <SectionHeading
         number="02"
         eyebrow="Engineering focus"
@@ -167,7 +197,7 @@ const emailAddress = PORTFOLIO.links.email.replace("mailto:", "");
         headingId="about-heading"
       />
       <div class="about-grid">
-        <aside class="about-aside">
+        <aside class="about-aside typewriter-card">
           {PORTFOLIO.profile.location}
           <br />
           {PORTFOLIO.profile.studyStatus}
@@ -176,11 +206,14 @@ const emailAddress = PORTFOLIO.links.email.replace("mailto:", "");
           {PORTFOLIO.profile.biography.map((paragraph) => (
             <p>{paragraph}</p>
           ))}
-          <p class="about-motto">
-            Build clearly. Ship carefully.
-            <br />
-            Keep learning.
-          </p>
+          <div class="about-motto-row">
+            <p class="about-motto cobalt-banner">
+              Build clearly. Ship carefully.
+              <br />
+              Keep learning.
+            </p>
+            <Dove class="about-motto__dove y2k-decor" />
+          </div>
         </div>
       </div>
     </section>
@@ -258,6 +291,7 @@ const emailAddress = PORTFOLIO.links.email.replace("mailto:", "");
         headingId="now-heading"
       />
       <div class="now-grid">
+        <span class="now-grid__plate halftone y2k-decor" aria-hidden="true"></span>
         {PORTFOLIO.now.map((item) => (
           <article class="now-card" data-reveal="up">
             <span class="card-kicker">{item.number}</span>
@@ -269,10 +303,15 @@ const emailAddress = PORTFOLIO.links.email.replace("mailto:", "");
     </section>
 
     <section
-      class="section page-container contact-section"
+      class="section section--slab page-container contact-section"
       id="contact"
       aria-labelledby="contact-heading"
     >
+      <div class="contact-decor y2k-decor" aria-hidden="true">
+        <OrbitRings class="contact-decor__orbit" />
+        <Sparkle class="contact-decor__sparkle contact-decor__sparkle--one" size={40} />
+        <Sparkle class="contact-decor__sparkle contact-decor__sparkle--two" size={22} />
+      </div>
       <SectionHeading
         number="07"
         eyebrow="Get in touch"
@@ -280,7 +319,7 @@ const emailAddress = PORTFOLIO.links.email.replace("mailto:", "");
         headingId="contact-heading"
       />
       <div class="contact-grid">
-        <p class="contact-intro">
+        <p class="contact-intro typewriter-card typewriter-card--dark">
           Open to full-time roles,
           <br />
           internships & collaboration.

@@ -1,4 +1,6 @@
 ---
+import Sparkle from "./y2k/Sparkle.astro";
+
 interface Props {
   number: string;
   eyebrow: string;
@@ -14,6 +16,7 @@ const { number, eyebrow, heading, headingId, description } = Astro.props;
   <div class="section-heading__meta">
     <span>{number}</span>
     <span>{eyebrow}</span>
+    <Sparkle class="section-heading__sparkle y2k-decor" size={14} />
   </div>
   <div class="section-heading__copy">
     <h2 id={headingId}>{heading}</h2>
