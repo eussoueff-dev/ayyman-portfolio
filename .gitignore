@@ -15,6 +15,11 @@ playwright-report/
 test-results/
 coverage/
 
+# Agent workflow artifacts and local worktrees
+.agents/
+.playwright-mcp/
+.worktrees/
+
 # Editors and operating systems
 .vscode/
 .idea/
