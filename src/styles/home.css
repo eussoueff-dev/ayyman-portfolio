@@ -226,6 +226,9 @@ button {
   color: var(--black);
 }
 .portrait-caption {
+  position: relative;
+  z-index: var(--z-10);
+  background: var(--white);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;

@@ -8,6 +8,20 @@
   overflow-x: clip;
 }
 
+/* The cobalt focus ring vanishes on cobalt and falls below 3:1 on black, so dark and cobalt
+   surfaces get a white ring. Forced colors keeps the Highlight ring from global.css. */
+@media (forced-colors: none) {
+  .skip-link:focus-visible,
+  .section--slab :focus-visible,
+  .site-footer :focus-visible,
+  .hero-bottom :focus-visible,
+  .case-panel :focus-visible,
+  .case-next :focus-visible,
+  .resume-controls :focus-visible {
+    outline-color: var(--white);
+  }
+}
+
 /* Patterns */
 .halftone {
   background-image: var(--halftone);

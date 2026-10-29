@@ -93,6 +93,24 @@ test("palette only and no cobalt text on dark surfaces", async ({ page }) => {
   }
 });
 
+test("white focus ring on cobalt and black surfaces", async ({ page }) => {
+  const targets = [
+    { route: "/", selectors: [".hero-bottom a", ".contact-email", ".site-footer a"] },
+    { route: "/work/autoconstruct/", selectors: [".case-next a", ".site-footer a"] },
+    { route: "/resume/", selectors: [".resume-back", ".resume-print"] },
+  ];
+  for (const { route, selectors } of targets) {
+    await page.goto(route);
+    await page.keyboard.press("Tab");
+    for (const selector of selectors) {
+      const target = page.locator(selector).first();
+      await target.focus();
+      expect(await target.evaluate((element) => element.matches(":focus-visible"))).toBe(true);
+      await expect(target, `${route} ${selector}`).toHaveCSS("outline-color", "rgb(255, 255, 255)");
+    }
+  }
+});
+
 test("Space Mono micro-copy", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   for (const route of ROUTES) {
