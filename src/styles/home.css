@@ -802,6 +802,17 @@ button {
   .contact-grid {
     grid-template-columns: 9rem minmax(0, 1fr);
   }
+  /* In the 9rem column the in-flow sparkle covered 12-letter eyebrow words; hang it off the corner. */
+  .section-heading__meta {
+    position: relative;
+    padding-right: 0.3rem;
+  }
+  .section-heading__sparkle {
+    position: absolute;
+    top: -0.45rem;
+    right: -0.45rem;
+    color: var(--color-ink);
+  }
   .project-card {
     grid-template-columns: 9rem minmax(0, 1fr);
   }
@@ -881,6 +892,13 @@ button {
   }
   .section-heading {
     margin-bottom: 2rem;
+  }
+  .section-heading__meta {
+    padding-right: 0.6rem;
+  }
+  .section-heading__sparkle {
+    position: static;
+    color: var(--white);
   }
   .section-heading h2 {
     font-size: clamp(1.35rem, 7vw, 2.5rem);
