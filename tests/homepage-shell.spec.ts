@@ -109,3 +109,22 @@ test("opens an accessible menu within narrow and short mobile viewports", async 
   await menuEmail.scrollIntoViewIfNeeded();
   await expect(menuEmail).toBeVisible();
 });
+
+test("opens the menu full-screen after the entrance animation has run", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveClass(/motion-ready/);
+  // Let the nav's entrance animation finish before opening the menu.
+  await page.waitForTimeout(2000);
+  await page.getByRole("button", { name: "Toggle navigation menu" }).click();
+
+  const menuPanel = page.locator("#mobile-navigation");
+  await expect(menuPanel).toBeVisible();
+  await expect
+    .poll(async () => (await menuPanel.boundingBox())?.height)
+    .toBeGreaterThanOrEqual(843);
+  for (const label of ["Home", "About", "Work", "Experience", "Contact"]) {
+    await expect(menuPanel.getByRole("link", { name: new RegExp(label) })).toBeInViewport();
+  }
+});
