@@ -1,0 +1,130 @@
+---
+import type { Project } from "../../data/portfolio";
+import ProjectMedia from "./ProjectMedia.astro";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const headingId = `project-${project.slug}`;
+---
+
+<article
+  class:list={["project", `project--${project.tone}`]}
+  id={project.slug}
+  aria-labelledby={headingId}
+  style={`--i: ${Number(project.index) - 1}`}
+  data-project
+>
+  <div class="project__inner" data-project-inner>
+    <div class="project__meta">
+      <p class="project__top">
+        <span class="project__index">{project.index}</span>
+        <span>{project.kind}</span>
+        {project.year && <span>{project.year}</span>}
+      </p>
+      <h3 class="project__title" id={headingId}>
+        {project.title}
+      </h3>
+      <p class="project__summary">{project.summary}</p>
+      <p class="project__detail">{project.detail}</p>
+
+      <div class="project__links">
+        {project.caseStudy && (
+          <a
+            class="pill pill--lime"
+            href={project.caseStudy}
+            aria-label={`Read ${project.title} case study`}
+          >
+            Case study{" "}
+            <span class="pill__arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+        )}
+        {project.live && (
+          <a
+            class="pill pill--ghost"
+            href={project.live.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Visit ${project.live.label} (opens in a new tab)`}
+          >
+            {project.live.label}{" "}
+            <span class="pill__arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        )}
+        {project.repository ? (
+          <a
+            class="pill pill--ghost"
+            href={project.repository.href}
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub{" "}
+            <span class="pill__arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        ) : (
+          <span class="placeholder-note">{project.repositoryNote}</span>
+        )}
+        {!project.live && <span class="placeholder-note">No live demo</span>}
+      </div>
+    </div>
+
+    <ProjectMedia
+      image={project.image}
+      alt={project.imageAlt}
+      title={project.title}
+      address={project.live?.label ?? project.kind}
+      href={project.live?.href}
+    />
+
+    <dl class="project__facts">
+      <div>
+        <dt>My role</dt>
+        <dd>{project.role ?? <span class="placeholder-note">Role to be added</span>}</dd>
+      </div>
+      <div>
+        <dt>{project.contributionsLabel}</dt>
+        <dd>
+          {project.contributions ? (
+            <ul class="project__list" role="list">
+              {project.contributions.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <span class="placeholder-note">Contributions to be added</span>
+          )}
+        </dd>
+      </div>
+      <div>
+        <dt>Built with</dt>
+        <dd>
+          <ul class="tags" role="list" aria-label={`${project.title} technologies`}>
+            {project.stack.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+      {project.recognition.length > 0 && (
+        <div>
+          <dt>Recognition</dt>
+          <dd>
+            <ul class="project__awards" role="list">
+              {project.recognition.map((award) => (
+                <li>{award}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      )}
+    </dl>
+  </div>
+</article>

@@ -1,17 +1,13 @@
 ---
 import type { GetStaticPaths } from "astro";
 
-import SectionHeading from "../../components/SectionHeading.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
 import SiteNav from "../../components/SiteNav.astro";
-import Dove from "../../components/y2k/Dove.astro";
-import GlitchPortrait from "../../components/y2k/GlitchPortrait.astro";
-import OrbitRings from "../../components/y2k/OrbitRings.astro";
-import Sparkle from "../../components/y2k/Sparkle.astro";
-import profilePicture from "../../assets/identity/ayyman-profile.jpeg";
+import Split from "../../components/Split.astro";
+import ProjectMedia from "../../components/home/ProjectMedia.astro";
 import { CASE_STUDIES, type CaseStudy } from "../../data/case-studies";
 import { NAVIGATION, PORTFOLIO } from "../../data/portfolio";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import "../../styles/home.css";
 import "../../styles/case-study.css";
 
 export const getStaticPaths = (() =>
@@ -25,148 +21,159 @@ interface Props {
 }
 
 const { study } = Astro.props as Props;
-const otherStudy = CASE_STUDIES.find((candidate) => candidate.slug !== study.slug);
+const nextStudy = CASE_STUDIES.find((candidate) => candidate.slug !== study.slug);
+
+// The screenshot comes from the same record the home page uses, so the two never disagree.
+const listing =
+  PORTFOLIO.projects.find((project) => project.caseStudy === study.href) ??
+  PORTFOLIO.experiments.find((experiment) => experiment.caseStudy === study.href);
+const image = listing?.image ?? null;
+const imageAlt = listing && "imageAlt" in listing ? listing.imageAlt : "";
+const live = listing?.live ?? null;
 ---
 
 <BaseLayout title={study.metaTitle} description={study.metaDescription}>
-  <SiteNav
-    items={NAVIGATION}
-    email={PORTFOLIO.links.email}
-    name={PORTFOLIO.profile.name}
-    initials={PORTFOLIO.profile.initials}
-  />
+  <SiteNav items={NAVIGATION} current="work" />
 
-  <main class="case-main" id="main-content" tabindex="-1">
-    <header class="case-hero page-container" aria-labelledby="case-title">
-      <a class="case-back" href="/#work" data-reveal="left">
-        <span aria-hidden="true">←</span> Back to selected work
-      </a>
+  <main id="main-content" class="case" tabindex="-1">
+    <header
+      class="case-hero"
+      data-hero
+      data-nav="work"
+      data-scene-visible
+      aria-labelledby="case-title"
+    >
+      <div class="case-hero__shade" aria-hidden="true"></div>
+      <div class="case-hero__inner">
+        <a class="case-back" href="/#work" data-hero-in>
+          <span aria-hidden="true">←</span> Back to selected work
+        </a>
 
-      <div class="case-hero__grid">
-        <div class="case-hero__copy glass-card" data-reveal="left">
-          <div class="case-kicker-row">
-            <p class="case-kicker cobalt-banner">
-              {study.type} · {study.status}
+        <p class="eyebrow case-hero__eyebrow" data-hero-in>
+          <span class="dot" aria-hidden="true"></span>
+          {study.type} · {study.status}
+        </p>
+        <h1 id="case-title" class="case-hero__title" data-split>
+          <Split text={study.title} />
+        </h1>
+
+        <div class="case-hero__grid">
+          <p class="case-hero__intro" data-hero-in>
+            {study.intro}
+          </p>
+          <div class="case-hero__aside" data-hero-in>
+            <p class="case-hero__role">
+              <span class="eyebrow">My role</span>
+              <span>{study.role}</span>
             </p>
-            <span class="case-kicker-row__sparkles y2k-decor" aria-hidden="true">
-              <Sparkle size={22} />
-              <Sparkle size={12} />
-            </span>
+            {study.links.length > 0 && (
+              <div class="case-hero__actions">
+                {study.links.map((link) => (
+                  <a
+                    class="pill pill--lime"
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-magnetic
+                  >
+                    {link.label}{" "}
+                    <span class="pill__arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
-          <div class="case-title">
-            <div class="case-title__orbit y2k-decor" aria-hidden="true">
-              <OrbitRings />
-            </div>
-            <h1 id="case-title">{study.title}</h1>
-          </div>
-          <p class="case-role">{study.role}</p>
-          <div class="case-intro-card typewriter-card">
-            <span class="typewriter-card__label" aria-hidden="true">
-              Case file // {study.mark}
-            </span>
-            <p class="case-intro">{study.intro}</p>
-          </div>
-          {study.links.length > 0 && (
-            <div class="case-actions">
-              {study.links.map((link) => (
-                <a class="button button--primary" href={link.href} target="_blank" rel="noreferrer">
-                  {link.label} <span aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </div>
-          )}
         </div>
+      </div>
+    </header>
 
-        <aside
-          class="case-panel"
-          data-project={study.slug}
-          data-reveal="right"
-          aria-label={`${study.title} project summary`}
-        >
-          <div class="case-panel__top">
-            <div class="case-mark" aria-hidden="true">
-              <span>{study.mark}</span>
-            </div>
-            <GlitchPortrait
-              src={profilePicture}
-              alt="Portrait of Ayyman Eussoueff"
-              variant="stamp"
-            />
-            <span class="case-status">{study.status}</span>
-          </div>
+    <div class="case-body">
+      <div class="case-media">
+        <ProjectMedia
+          image={image}
+          alt={imageAlt}
+          title={study.title}
+          address={live?.label ?? study.status}
+          href={live?.href}
+        />
+      </div>
 
+      <div class="case-layout">
+        <aside class="case-summary" aria-label={`${study.title} project summary`} data-reveal>
           <dl class="case-facts">
             {study.facts.map((fact) => (
-              <div class="case-fact">
+              <div>
                 <dt>{fact.label}</dt>
                 <dd>{fact.value}</dd>
               </div>
             ))}
           </dl>
-
           <div class="case-stack">
-            <ul class="stack-list" aria-label={`${study.title} technology`}>
+            <p class="eyebrow">Built with</p>
+            <ul role="list" aria-label={`${study.title} technology`}>
               {study.stack.map((item) => (
                 <li>{item}</li>
               ))}
             </ul>
           </div>
-
           <p class="case-repository">{study.repositoryNote}</p>
         </aside>
-      </div>
-    </header>
 
-    {study.sections.map((section) => (
-      <section
-        class="case-section page-container"
-        id={section.id}
-        aria-labelledby={`${section.id}-heading`}
-      >
-        <SectionHeading
-          number={section.number}
-          eyebrow={section.eyebrow}
-          heading={section.heading}
-          headingId={`${section.id}-heading`}
-        />
-        <div class="case-section__body glass-card" data-reveal="right">
-          <span class="case-section__label typewriter-card__label" aria-hidden="true">
-            File {section.number} // {section.eyebrow}
-          </span>
-          {section.paragraphs.map((paragraph) => (
-            <p>{paragraph}</p>
+        <div class="case-sections">
+          {study.sections.map((section) => (
+            <section class="case-section" id={section.id} aria-labelledby={`${section.id}-heading`}>
+              <p class="case-section__eyebrow">
+                <span class="case-section__number">{section.number}</span>
+                {section.eyebrow}
+              </p>
+              <h2 id={`${section.id}-heading`} class="case-section__heading" data-split>
+                <Split text={section.heading} />
+              </h2>
+              <div class="case-section__body" data-reveal>
+                {section.paragraphs.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+                {section.bullets && (
+                  <ul class="case-list" role="list">
+                    {section.bullets.map((bullet) => (
+                      <li>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
           ))}
-          {section.bullets && (
-            <ul class="case-list">
-              {section.bullets.map((bullet) => (
-                <li>{bullet}</li>
-              ))}
-            </ul>
-          )}
         </div>
-      </section>
-    ))}
+      </div>
+    </div>
 
-    {otherStudy && (
-      <aside class="case-footer page-container" aria-labelledby="next-case-heading">
-        <div class="case-next" data-reveal="scale">
-          <Dove class="case-next__dove y2k-decor" />
-          <p class="case-next__label">Next verified case study</p>
-          <h2 id="next-case-heading">{otherStudy.title}</h2>
-          <a href={otherStudy.href}>
-            Read {otherStudy.title} <span aria-hidden="true">→</span>
-          </a>
-        </div>
+    {nextStudy && (
+      <aside
+        class="case-next"
+        data-nav="work"
+        data-scene-visible
+        aria-labelledby="next-case-heading"
+      >
+        <p class="eyebrow" id="next-case-heading">
+          Next case study
+        </p>
+        <a
+          class="case-next__link"
+          href={nextStudy.href}
+          aria-label={`Read the ${nextStudy.title} case study`}
+          data-cursor-label="Read"
+        >
+          <span class="case-next__title">{nextStudy.title}</span>
+          <span class="case-next__arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+        <p class="case-next__summary">{nextStudy.summary}</p>
       </aside>
     )}
   </main>
 
-  <footer class="site-footer">
-    <div class="page-container footer-row glass-card" data-reveal="up">
-      <p>
-        © {new Date().getFullYear()} {PORTFOLIO.profile.name}
-      </p>
-      <a href="/#work">Selected work</a>
-    </div>
-  </footer>
+  <SiteFooter />
 </BaseLayout>

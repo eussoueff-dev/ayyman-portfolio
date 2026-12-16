@@ -1,0 +1,73 @@
+---
+/**
+ * Fixed full-screen environment behind the page. Sections marked `data-scene-visible` are
+ * transparent and let it show; the shader pauses while none of them is on screen.
+ */
+---
+
+<div class="scene" aria-hidden="true">
+  <div class="scene__layer" data-scene-layer>
+    <div class="scene__fallback"></div>
+    <canvas class="scene__canvas" data-scene></canvas>
+  </div>
+  <div class="scene__shade"></div>
+</div>
+
+<script>
+  import "../scripts/scene";
+</script>
+
+<style>
+  .scene {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-scene);
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--forest-950);
+  }
+
+  .scene__layer {
+    position: absolute;
+    inset: 0;
+    transform-origin: 54% 44%;
+  }
+
+  .scene__fallback,
+  .scene__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .scene__fallback {
+    background:
+      radial-gradient(ellipse 14% 22% at 54% 42%, rgba(247, 237, 202, 0.95), transparent 70%),
+      radial-gradient(ellipse 34% 46% at 54% 44%, rgba(107, 120, 80, 0.85), transparent 72%),
+      radial-gradient(ellipse 70% 80% at 54% 48%, #1a2618, #08110c 78%);
+  }
+
+  .scene__shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(8, 17, 12, 0.5), transparent 20%),
+      linear-gradient(0deg, rgba(8, 17, 12, 0.9), rgba(8, 17, 12, 0.35) 36%, transparent 60%);
+  }
+
+  .scene__canvas {
+    opacity: 0;
+    transition: opacity 1.4s var(--ease-out);
+  }
+
+  .scene__canvas[data-state="ready"] {
+    opacity: 1;
+  }
+
+  @media (forced-colors: active) {
+    .scene {
+      display: none;
+    }
+  }
+</style>

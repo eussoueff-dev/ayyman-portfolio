@@ -1,0 +1,99 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../../assets/identity/ayyman-profile.jpeg";
+import { PORTFOLIO } from "../../data/portfolio";
+import Split from "../Split.astro";
+
+const { profile, facts } = PORTFOLIO;
+const badgeText = "Developer in progress · Curious by default · ";
+---
+
+<section
+  class="about"
+  id="about"
+  aria-labelledby="about-heading"
+  data-nav="about"
+  data-scene-visible
+>
+  <div class="about__panel" data-about-panel>
+    <p class="about__label eyebrow eyebrow--serif">About</p>
+    <h2 class="about__title" id="about-heading" data-split>
+      <Split text="Curiosity turns / into *creation.*" />
+    </h2>
+
+    <div class="about__grid">
+      <figure class="about__portrait" data-reveal>
+        <div class="about__arch">
+          <Image
+            src={portrait}
+            alt="Portrait of Ayyman Eussoueff in a navy suit and glasses"
+            widths={[360, 540, 760]}
+            sizes="(min-width: 64rem) 22vw, (min-width: 44rem) 34vw, 70vw"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            data-parallax
+          />
+        </div>
+        <figcaption>
+          <span>{profile.name}</span>
+          <span>{profile.location}</span>
+        </figcaption>
+        <svg class="about__badge" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <path
+              id="badge-circle"
+              d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"
+            ></path>
+          </defs>
+          <circle cx="100" cy="100" r="99" class="about__badge-disc"></circle>
+          <text>
+            <textPath href="#badge-circle" textLength="488">
+              {badgeText}
+            </textPath>
+          </text>
+          <path
+            class="about__badge-leaf"
+            d="M100 70 C 122 86, 122 114, 100 132 C 78 114, 78 86, 100 70 Z M100 76 L100 128"
+          ></path>
+        </svg>
+      </figure>
+
+      <div class="about__copy">
+        <p class="about__lead" data-reveal>
+          {profile.about.lead}
+        </p>
+        {profile.about.paragraphs.map((paragraph) => (
+          <p class="about__text" data-reveal>
+            {paragraph}
+          </p>
+        ))}
+      </div>
+
+      <dl class="about__facts" data-reveal>
+        {facts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="about__marquee">
+      <p class="sr-only">Interests: {profile.interests.join(", ")}.</p>
+      <div class="marquee" aria-hidden="true">
+        {[0, 1].map(() => (
+          <ul class="marquee__track" role="list">
+            {profile.interests.map((interest) => (
+              <li>
+                <span>{interest}</span>
+                <span class="marquee__sep" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

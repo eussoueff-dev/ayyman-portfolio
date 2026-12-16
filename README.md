@@ -1,6 +1,8 @@
 # Ayyman Eussoueff — Portfolio
 
-Personal portfolio for **Ayyman Eussoueff**, a Full-Stack Developer focused on DevOps and cloud engineering.
+Personal portfolio for **Ayyman Eussoueff**, a software developer in progress: an IT student at Politeknik Ungku Omar who builds digital experiences, explores emerging technologies and turns ideas into working products.
+
+Built with Astro, a hand-written WebGL background scene, GSAP with ScrollTrigger, and Lenis smooth scrolling. Motion is skipped for visitors who prefer reduced motion, and every section reads without JavaScript.
 
 ## Local development
 
@@ -12,6 +14,16 @@ npm run dev
 ```
 
 Astro prints a local URL, normally `http://localhost:4321`. Open it in your browser to view the site. Press `Ctrl+C` in the terminal when you want to stop the development server.
+
+## Editing content
+
+All page content comes from `src/data/portfolio.ts` (profile, projects, experiments, experience, skills, links) and `src/data/case-studies.ts` (the `/work/…/` pages). Fields set to `null` render as dashed "to be added" placeholders on the site, so missing details are never invented. To fill one in, replace the `null` with the real value:
+
+- ABBIZONE: `role` and `contributions`.
+- Java User Registration System: `role`, `repository`, and a screenshot. Save the screenshot as a PNG in `src/assets/work/` and set `image` to its file name.
+- WeRide Malaysia: `period` (the dates).
+
+To add a role, append an entry to `experience`. To add a project or experiment, append to `projects` or `experiments`.
 
 ## Quality checks
 

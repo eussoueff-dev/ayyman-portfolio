@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 for (const width of [320, 390, 768, 1024, 1440]) {
-  test(`Y2K layout at ${width}px`, async ({ page }, testInfo) => {
+  test(`layout at ${width}px`, async ({ page }, testInfo) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.setViewportSize({ width, height: 960 });
@@ -35,9 +35,9 @@ for (const width of [320, 390, 768, 1024, 1440]) {
         style: screenshotStyle,
       });
       const overflow = await page.locator("main").evaluate((main) =>
-        Array.from(main.querySelectorAll<HTMLElement>("h1, h2, h3, p, dd, dt, li, a, .name-word"))
+        Array.from(main.querySelectorAll<HTMLElement>("h2, h3, p, dd, dt, li, a"))
           .filter((element) => {
-            if (element.closest(".sr-only")) return false;
+            if (element.closest(".sr-only, [aria-hidden='true']")) return false;
             const box = element.getBoundingClientRect();
             return (
               box.width > 0 &&

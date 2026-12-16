@@ -1,0 +1,44 @@
+---
+/**
+ * Renders text as masked words so headings can rise into place. Wrap words in *asterisks* to set
+ * them in italic serif, and use " / " to force a line break. The words stay real text, separated
+ * by real spaces, so the heading reads normally to assistive technology and without JavaScript.
+ */
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+
+type Token = { kind: "word"; value: string; em: boolean } | { kind: "break" };
+
+const tokens: Token[] = [];
+let inEmphasis = false;
+for (const raw of text.trim().split(/\s+/)) {
+  if (raw === "/") {
+    tokens.push({ kind: "break" });
+    continue;
+  }
+  let value = raw;
+  const opens = value.startsWith("*");
+  if (opens) value = value.slice(1);
+  const closes = /\*[^\w]*$/.test(value);
+  if (closes) value = value.replace(/\*([^\w]*)$/, "$1");
+  tokens.push({ kind: "word", value, em: inEmphasis || opens });
+  if (opens) inEmphasis = true;
+  if (closes) inEmphasis = false;
+}
+---
+
+{tokens.map((token, index) =>
+  token.kind === "break" ? (
+    <br />
+  ) : (
+    <Fragment>
+      <span class="split-word">
+        <span class="split-word__inner">{token.em ? <em>{token.value}</em> : token.value}</span>
+      </span>
+      {index < tokens.length - 1 ? " " : ""}
+    </Fragment>
+  ),
+)}

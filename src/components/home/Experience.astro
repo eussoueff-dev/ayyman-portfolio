@@ -1,0 +1,102 @@
+---
+import { PORTFOLIO } from "../../data/portfolio";
+import Split from "../Split.astro";
+
+const { experience, education, achievements, community } = PORTFOLIO;
+---
+
+<section
+  class="experience"
+  id="experience"
+  aria-labelledby="experience-heading"
+  data-nav="experience"
+>
+  <div class="experience__layout">
+    <header class="experience__head">
+      <p class="eyebrow">
+        <span class="work__count">03</span> Experience
+      </p>
+      <h2 class="experience__title" id="experience-heading" data-split>
+        <Split text="Experience, / *so far.*" />
+      </h2>
+      <p class="experience__note" data-reveal>
+        Where I have worked, studied and helped out — described as it is. New entries join the list
+        as they happen.
+      </p>
+    </header>
+
+    <ol class="timeline" role="list">
+      {experience.map((entry, index) => (
+        <li class:list={["timeline__item", index === 0 && "is-current"]} data-reveal>
+          <div class="timeline__when">
+            <span class="timeline__type">{entry.type}</span>
+            {entry.period ? (
+              <span>{entry.period}</span>
+            ) : (
+              <span class="placeholder-note">Dates to be added</span>
+            )}
+          </div>
+          <div class="timeline__body">
+            <h3 class="timeline__role">{entry.role}</h3>
+            <p class="timeline__org">
+              {entry.organization}
+              {entry.location && <span> · {entry.location}</span>}
+            </p>
+            <p class="timeline__desc">{entry.description}</p>
+            <ul class="tags tags--dark" role="list" aria-label="Focus">
+              {entry.focus.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="experience__extra">
+    <section class="ledger" aria-labelledby="education-heading" data-reveal>
+      <h3 class="ledger__title" id="education-heading">
+        Education
+      </h3>
+      {education.map((entry) => (
+        <article class="ledger__entry">
+          <p class="ledger__meta">{entry.period}</p>
+          <h4>{entry.title}</h4>
+          <p class="ledger__org">{entry.organization}</p>
+          <p>{entry.description}</p>
+        </article>
+      ))}
+    </section>
+
+    <section class="ledger" id="awards" aria-labelledby="awards-heading" data-reveal>
+      <h3 class="ledger__title" id="awards-heading">
+        Recognition
+      </h3>
+      {achievements.map((entry) => (
+        <article class="ledger__entry">
+          <p class="ledger__meta">
+            {entry.period} · {entry.description.replace(/\.$/, "")}
+          </p>
+          <h4>{entry.title}</h4>
+          <p class="ledger__org">{entry.organization}</p>
+        </article>
+      ))}
+    </section>
+
+    <section class="ledger" aria-labelledby="community-heading" data-reveal>
+      <h3 class="ledger__title" id="community-heading">
+        Community
+      </h3>
+      {community.map((entry) => (
+        <article class="ledger__entry">
+          <p class="ledger__meta">{entry.period}</p>
+          <h4>
+            {entry.title} — {entry.organization}
+          </h4>
+          <p>{entry.description}</p>
+        </article>
+      ))}
+    </section>
+  </div>
+</section>

@@ -5,12 +5,17 @@ for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 960 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    if (width < 800) await page.getByRole("button", { name: "Toggle navigation menu" }).click();
-    await page
-      .getByRole("navigation")
-      .getByRole("link", { name: "Résumé / CV", exact: true })
-      .filter({ visible: true })
-      .click();
+    // The dev-only Astro toolbar sits over the foot of the mobile menu.
+    await page.addStyleTag({ content: "astro-dev-toolbar { display: none !important; }" });
+    if (width < 704) {
+      await page.getByRole("button", { name: "Toggle navigation menu" }).click();
+      await page
+        .locator("#mobile-navigation")
+        .getByRole("link", { name: /Résumé/ })
+        .click();
+    } else {
+      await page.locator("#contact").getByRole("link", { name: "Résumé", exact: true }).click();
+    }
     await expect(page).toHaveURL(/\/resume\/$/);
     await expect(page.getByRole("heading", { level: 1, name: "AYYMAN EUSSOUEFF" })).toBeVisible();
     await expect(page.locator(".resume-sheet")).toContainText("CGPA: 3.61");
@@ -52,7 +57,7 @@ test("homepage PDF download and all navigation targets resolve", async ({ page, 
   for (const path of ["/", "/work/autoconstruct/", "/work/miss-compete/", "/resume/"]) {
     await page.goto(path);
     const links = await page
-      .locator("main a[href], .site-nav a[href]")
+      .locator("main a[href], .site-header a[href]")
       .evaluateAll((elements) => elements.map((element) => element.getAttribute("href")!));
     for (const href of new Set(
       links.filter((href) => href.startsWith("/") || href.startsWith("#")),
@@ -66,8 +71,8 @@ test("homepage PDF download and all navigation targets resolve", async ({ page, 
       }
     }
   }
-  await page.goto("/#resume");
+  await page.goto("/#contact");
   const downloading = page.waitForEvent("download");
-  await page.locator("#resume").getByRole("link", { name: "Download PDF" }).click();
+  await page.locator("#contact").getByRole("link", { name: "Résumé PDF" }).click();
   expect((await downloading).suggestedFilename()).toBe("ayyman-eussoueff-resume.pdf");
 });

@@ -1,133 +1,193 @@
 ---
 import type { NavigationItem } from "../data/portfolio";
+import { PORTFOLIO } from "../data/portfolio";
 import "../styles/navigation.css";
 
 interface Props {
   items: readonly NavigationItem[];
-  email: `mailto:${string}`;
-  name: string;
-  initials: string;
+  /** Section to mark active before scrolling starts, e.g. "work" on a case-study page. */
+  current?: string;
 }
 
-const { items, email, name, initials } = Astro.props;
-const firstName = name.split(" ", 1)[0] ?? name;
+const { items, current = "home" } = Astro.props;
+const { profile, links } = PORTFOLIO;
+const email = links.email.replace("mailto:", "");
 ---
 
 <header class="site-header">
-  <nav class="site-nav" aria-label="Primary navigation">
-    <a class="brand" href="/#home" aria-label={`${name}, back to introduction`}>
-      <span class="brand__mark" aria-hidden="true">
-        {initials}
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="nav__logo" href="/#home" aria-label={`${profile.name}, home`} data-magnetic>
+      <span aria-hidden="true">{profile.initials}</span>
+    </a>
+
+    <div class="nav__track" data-nav-track>
+      <span class="nav__indicator" aria-hidden="true" data-nav-indicator></span>
+      <ul class="nav__links" role="list">
+        {items.map((item) => (
+          <li>
+            <a
+              class="nav__link"
+              href={item.href}
+              data-nav-link={item.section}
+              aria-current={item.section === current ? "location" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <button
+      class="nav__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-navigation"
+      aria-label="Toggle navigation menu"
+      data-menu-toggle
+    >
+      <span class="nav__toggle-label" data-menu-label>
+        Menu
       </span>
-      <span class="brand__name">{firstName}</span>
-    </a>
+      <span class="nav__toggle-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </nav>
 
-    <ul class="site-nav__links" role="list">
-      {items.map((item) => (
-        <li>
-          <a href={item.href}>{item.label}</a>
-        </li>
-      ))}
-    </ul>
-
-    <a class="nav-contact" href={email}>
-      Let’s talk <span aria-hidden="true">↗</span>
-    </a>
-
-    <div class="nav-menu">
-      <button
-        class="nav-menu__toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="mobile-navigation"
-        aria-label="Toggle navigation menu"
-      >
-        <span class="nav-menu__label">Menu</span>
-        <span class="nav-menu__icon" aria-hidden="true">
-          <span></span>
-          <span></span>
-        </span>
-      </button>
-      <div class="nav-menu__panel" id="mobile-navigation" hidden>
-        <p class="nav-menu__eyebrow">Explore</p>
-        <ul role="list">
-          {items.map((item) => (
-            <li>
-              <a href={item.href}>
-                <span>{item.label}</span>
-                <span aria-hidden="true">↘</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a class="nav-menu__contact" href={email}>
-          Start a conversation <span aria-hidden="true">↗</span>
-        </a>
+  <div
+    class="menu"
+    id="mobile-navigation"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site menu"
+    hidden
+    data-menu
+  >
+    <div class="menu__inner">
+      <p class="menu__eyebrow eyebrow">
+        <span class="dot"></span>
+        {profile.status}
+      </p>
+      <ol class="menu__links" role="list">
+        {items.map((item, index) => (
+          <li>
+            <a href={item.href} class="menu__link">
+              <span class="menu__index">{String(index + 1).padStart(2, "0")}</span>
+              <span class="menu__label">{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div class="menu__footer">
+        <a href={links.email}>{email}</a>
+        <div class="menu__socials">
+          <a href={links.github} target="_blank" rel="noreferrer">
+            GitHub ↗
+          </a>
+          <a href={links.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn ↗
+          </a>
+          <a href={PORTFOLIO.resumeUrl}>Résumé →</a>
+        </div>
       </div>
     </div>
-  </nav>
+  </div>
 </header>
 
 <script>
-  const navigationMenus = document.querySelectorAll<HTMLElement>(".nav-menu");
+  const nav = document.querySelector<HTMLElement>(".nav");
+  const track = document.querySelector<HTMLElement>("[data-nav-track]");
+  const indicator = document.querySelector<HTMLElement>("[data-nav-indicator]");
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"));
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const toggleLabel = document.querySelector<HTMLElement>("[data-menu-label]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
 
-  navigationMenus.forEach((menu) => {
-    const toggle = menu.querySelector<HTMLButtonElement>(".nav-menu__toggle");
-    const panel = menu.querySelector<HTMLElement>(".nav-menu__panel");
+  /* Active-section indicator ------------------------------------------------------------- */
+  const placeIndicator = () => {
+    const active = navLinks.find((link) => link.getAttribute("aria-current") === "location");
+    if (!indicator || !track) return;
+    if (!active || active.offsetWidth === 0) {
+      indicator.style.opacity = "0";
+      return;
+    }
+    indicator.style.opacity = "1";
+    indicator.style.width = `${active.offsetWidth}px`;
+    indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+  };
 
-    if (!toggle || !panel) return;
+  const setActive = (section: string) => {
+    navLinks.forEach((link) => {
+      if (link.dataset.navLink === section) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    placeIndicator();
+  };
 
-    const setMenuOpen = (isOpen: boolean) => {
-      toggle.setAttribute("aria-expanded", String(isOpen));
-      panel.hidden = !isOpen;
-      menu.classList.toggle("is-open", isOpen);
+  const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-nav]"));
+  if (sections.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive((entry.target as HTMLElement).dataset.nav ?? "");
+        });
+      },
+      { rootMargin: "-45% 0px -54% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  placeIndicator();
+  document.fonts?.ready.then(placeIndicator);
+  window.addEventListener("resize", placeIndicator, { passive: true });
+  requestAnimationFrame(() => nav?.classList.add("is-ready"));
+
+  /* Menu (small screens) ------------------------------------------------------------------ */
+  if (toggle && menu) {
+    const focusables = () =>
+      Array.from(menu.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"));
+
+    const setOpen = (open: boolean, returnFocus = true) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      if (toggleLabel) toggleLabel.textContent = open ? "Close" : "Menu";
+      menu.hidden = !open;
+      document.documentElement.classList.toggle("menu-open", open);
+      document.dispatchEvent(new CustomEvent("menu:toggle", { detail: { open } }));
+      if (open) focusables()[0]?.focus();
+      else if (returnFocus) toggle.focus();
     };
 
-    const closeMenu = () => setMenuOpen(false);
-    const normalizePath = (path: string) => (path.endsWith("/") ? path : `${path}/`);
+    toggle.addEventListener("click", () =>
+      setOpen(toggle.getAttribute("aria-expanded") !== "true"),
+    );
 
-    toggle.addEventListener("click", () => {
-      setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
-    });
-
-    menu.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        closeMenu();
-
-        const destination = new URL(link.href, window.location.href);
-        const staysOnCurrentPage =
-          destination.origin === window.location.origin &&
-          normalizePath(destination.pathname) === normalizePath(window.location.pathname);
-
-        if (!staysOnCurrentPage) {
-          if (destination.protocol === "mailto:") toggle.focus();
-          return;
-        }
-
-        const targetId = destination.hash.slice(1);
-        const target = targetId ? document.getElementById(decodeURIComponent(targetId)) : null;
-
-        if (!target) return;
-
-        target.setAttribute("tabindex", "-1");
-        target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
-        window.requestAnimationFrame(() => target.focus({ preventScroll: true }));
-      });
-    });
+    menu
+      .querySelectorAll("a")
+      .forEach((link) => link.addEventListener("click", () => setOpen(false, false)));
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        closeMenu();
-        toggle.focus();
+      if (menu.hidden) return;
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = [toggle, ...focusables()];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
       }
     });
 
-    document.addEventListener("pointerdown", (event) => {
-      if (event.target instanceof Node && !menu.contains(event.target)) closeMenu();
+    window.matchMedia("(min-width: 44rem)").addEventListener("change", (event) => {
+      if (event.matches && !menu.hidden) setOpen(false, false);
     });
-
-    window.matchMedia("(min-width: 50rem)").addEventListener("change", (event) => {
-      if (event.matches) closeMenu();
-    });
-  });
+  }
 </script>
