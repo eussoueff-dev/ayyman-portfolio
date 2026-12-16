@@ -7,6 +7,8 @@
  * - Paused when no section that shows the scene is on screen, or the tab is hidden.
  * - Reduced motion: one still frame, redrawn only on resize.
  * - No WebGL: the canvas stays hidden and the CSS fallback behind it remains.
+ * - Starts after the first paint and compiles without blocking, showing the CSS fallback until
+ *   the first frame is ready.
  */
 
 const VERTEX = /* glsl */ `
@@ -181,20 +183,43 @@ interface SceneHandle {
   stop: () => void;
 }
 
-const compile = (gl: WebGLRenderingContext, type: number, source: string) => {
+const createShader = (gl: WebGLRenderingContext, type: number, source: string) => {
   const shader = gl.createShader(type);
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.warn("Scene shader failed to compile:", gl.getShaderInfoLog(shader));
-    gl.deleteShader(shader);
-    return null;
-  }
   return shader;
 };
 
-export const startScene = (canvas: HTMLCanvasElement): SceneHandle | null => {
+/** Resolves on the task after the next frame, so the page has painted once before heavy work. */
+const afterFirstPaint = () =>
+  new Promise<void>((resolve) => {
+    window.requestAnimationFrame(() => window.setTimeout(resolve, 0));
+  });
+
+/**
+ * Waits for the program to finish linking without blocking the page. Reading LINK_STATUS straight
+ * after linkProgram stalls the main thread until the GPU has compiled the shader (about 0.8 s on
+ * an integrated laptop GPU), so where KHR_parallel_shader_compile exists we poll its completion
+ * flag instead. Without it, the blocking read at least happens after the first paint.
+ */
+const waitForLink = async (gl: WebGLRenderingContext, program: WebGLProgram) => {
+  const parallel = gl.getExtension("KHR_parallel_shader_compile") as {
+    COMPLETION_STATUS_KHR: number;
+  } | null;
+  await afterFirstPaint();
+  if (parallel) {
+    while (
+      !gl.isContextLost() &&
+      !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)
+    ) {
+      await new Promise((resolve) => window.setTimeout(resolve, 40));
+    }
+  }
+  return !gl.isContextLost() && Boolean(gl.getProgramParameter(program, gl.LINK_STATUS));
+};
+
+export const startScene = async (canvas: HTMLCanvasElement): Promise<SceneHandle | null> => {
   const gl = canvas.getContext("webgl", {
     alpha: false,
     antialias: false,
@@ -204,17 +229,24 @@ export const startScene = (canvas: HTMLCanvasElement): SceneHandle | null => {
     preserveDrawingBuffer: false,
   });
   if (!gl) return null;
+  // Enable the extension before compiling so the driver can compile off the main thread.
+  gl.getExtension("KHR_parallel_shader_compile");
 
-  const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
-  const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
-  if (!vertex || !fragment) return null;
-
+  const vertex = createShader(gl, gl.VERTEX_SHADER, VERTEX);
+  const fragment = createShader(gl, gl.FRAGMENT_SHADER, FRAGMENT);
   const program = gl.createProgram();
-  if (!program) return null;
+  if (!vertex || !fragment || !program) return null;
   gl.attachShader(program, vertex);
   gl.attachShader(program, fragment);
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+
+  if (!(await waitForLink(gl, program))) {
+    if (gl.isContextLost()) return null;
+    for (const shader of [vertex, fragment]) {
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        console.warn("Scene shader failed to compile:", gl.getShaderInfoLog(shader));
+      }
+    }
     console.warn("Scene program failed to link:", gl.getProgramInfoLog(program));
     return null;
   }
@@ -369,6 +401,7 @@ export const startScene = (canvas: HTMLCanvasElement): SceneHandle | null => {
 
 const canvas = document.querySelector<HTMLCanvasElement>("[data-scene]");
 if (canvas) {
-  const handle = startScene(canvas);
-  if (!handle) canvas.dataset.state = "unavailable";
+  void startScene(canvas).then((handle) => {
+    if (!handle) canvas.dataset.state = "unavailable";
+  });
 }

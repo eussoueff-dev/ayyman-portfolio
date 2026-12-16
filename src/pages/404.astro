@@ -1,0 +1,89 @@
+---
+import SiteNav from "../components/SiteNav.astro";
+import Split from "../components/Split.astro";
+import { NAVIGATION, PORTFOLIO } from "../data/portfolio";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title={`Page not found — ${PORTFOLIO.profile.name}`}
+  description="This page doesn't exist. Head back to Ayyman Eussoueff's portfolio."
+  noindex
+>
+  <SiteNav items={NAVIGATION} current="" />
+  <main id="main-content" class="lost" tabindex="-1">
+    <section class="lost__inner" data-hero data-scene-visible aria-labelledby="lost-title">
+      <p class="eyebrow lost__eyebrow" data-hero-in>
+        <span class="dot" aria-hidden="true"></span> 404 · Page not found
+      </p>
+      <h1 id="lost-title" class="lost__title" data-split>
+        <Split text="This path is / *overgrown.*" />
+      </h1>
+      <p class="lost__copy" data-hero-in>
+        The page you were looking for isn't here. It may have moved, or the link may be mistyped.
+      </p>
+      <div class="lost__actions" data-hero-in>
+        <a class="pill pill--lime" href="/" data-magnetic>
+          Back to home{" "}
+          <span class="pill__arrow" aria-hidden="true">
+            ←
+          </span>
+        </a>
+        <a class="pill pill--ghost" href="/#work">
+          Selected work{" "}
+          <span class="pill__arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+        <a class="pill pill--ghost" href="/#contact">
+          Get in touch{" "}
+          <span class="pill__arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .lost__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    min-height: max(100svh, 34rem);
+    padding: calc(var(--nav-height) + 3rem) var(--gutter) clamp(3rem, 9vh, 6rem);
+    color: var(--cream);
+    background: linear-gradient(90deg, rgba(8, 17, 12, 0.65), rgba(8, 17, 12, 0.1) 75%);
+  }
+
+  .lost__eyebrow {
+    color: var(--sage);
+  }
+
+  .lost__title {
+    font-family: var(--font-serif);
+    font-size: clamp(3.6rem, 12vw, 12rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 0.88;
+  }
+
+  .lost__title :global(em) {
+    color: var(--lime);
+  }
+
+  .lost__copy {
+    max-width: 36ch;
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    line-height: 1.5;
+  }
+
+  .lost__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+</style>

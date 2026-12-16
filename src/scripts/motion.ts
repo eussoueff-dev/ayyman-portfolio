@@ -156,13 +156,20 @@ const revealOnScroll = () => {
 const animateHero = () => {
   const hero = document.querySelector<HTMLElement>("[data-hero]");
   const sceneLayer = document.querySelector<HTMLElement>("[data-scene-layer]");
-  const nav = document.querySelector<HTMLElement>(".site-header");
+  const header = document.querySelector<HTMLElement>(".site-header");
+  const navBar = header?.querySelector<HTMLElement>(".nav");
 
   const intro = gsap.timeline({ defaults: { ease: EXPO } });
   if (sceneLayer) {
     intro.fromTo(sceneLayer, { scale: 1.22 }, { scale: 1, duration: 2.6, ease: "power3.out" }, 0);
   }
-  if (nav) intro.fromTo(nav, { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2 }, 0.5);
+  // The header also holds the full-screen mobile menu, which is position: fixed. A transform on
+  // the header would make the menu size itself to the header's 70px instead of the viewport, so
+  // the header only fades and the slide runs on the inner bar, cleared once it lands.
+  if (header) intro.fromTo(header, { opacity: 0 }, { opacity: 1, duration: 1 }, 0.2);
+  if (navBar) {
+    intro.fromTo(navBar, { y: -24 }, { y: 0, duration: 1, clearProps: "transform" }, 0.2);
+  }
   if (!hero) return;
 
   const letters = hero.querySelectorAll(".hl-letter__in");
@@ -175,8 +182,8 @@ const animateHero = () => {
     intro.fromTo(
       letters,
       { yPercent: 135, y: 0 },
-      { yPercent: 0, duration: 1.4, stagger: { each: 0.028, from: "start" } },
-      0.35,
+      { yPercent: 0, duration: 1.1, stagger: { each: 0.02, from: "start" } },
+      0.1,
     );
   }
   // Case-study titles use masked words rather than the home page's letter-by-letter headline.
@@ -184,16 +191,16 @@ const animateHero = () => {
     intro.fromTo(
       words,
       { yPercent: 110, y: 0 },
-      { yPercent: 0, duration: 1.3, stagger: 0.06 },
-      0.3,
+      { yPercent: 0, duration: 1.1, stagger: 0.05 },
+      0.1,
     );
   }
   if (entering.length > 0) {
     intro.fromTo(
       entering,
       { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 1.2, stagger: 0.08 },
-      0.9,
+      { opacity: 1, y: 0, duration: 0.9, stagger: 0.06 },
+      0.35,
     );
   }
 
