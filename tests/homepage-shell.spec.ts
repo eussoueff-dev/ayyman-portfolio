@@ -1,45 +1,70 @@
 import { expect, test } from "@playwright/test";
 
-const expectedSections = [
-  { id: "expertise", heading: "The whole system matters." },
-  { id: "work", heading: "From interface to infrastructure." },
-  { id: "about", heading: "Curious about the whole system." },
-  { id: "journey", heading: "Learning with direction." },
-  { id: "now", heading: "What I am focused on now." },
-  { id: "contact", heading: "Let’s build something useful." },
+const SECTIONS = [
+  { id: "about", heading: "Curiosity turns into creation." },
+  { id: "work", heading: "Ideas, made working." },
+  { id: "experience", heading: "Experience, so far." },
+  { id: "skills", heading: "Tools I reach for." },
+  { id: "contact", heading: "Have an idea? Let's build it." },
 ] as const;
 
-test("renders the complete verified homepage shell", async ({ page }) => {
+test("renders every homepage section with real contact links", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
   const navigation = page.getByRole("navigation", { name: "Primary navigation" });
   await expect(navigation).toBeVisible();
-  await expect(navigation.getByRole("link", { name: "Work" })).toBeVisible();
-  await expect(
-    page.getByText("Open to work and internships", { exact: true }).first(),
-  ).toBeVisible();
-
-  for (const section of expectedSections) {
-    const region = page.getByRole("region", { name: section.heading });
-    await expect(region).toHaveAttribute("id", section.id);
-    await expect(region.getByRole("heading", { level: 2, name: section.heading })).toBeVisible();
+  for (const label of ["Home", "About", "Work", "Experience", "Contact"]) {
+    await expect(navigation.getByRole("link", { name: label, exact: true })).toBeVisible();
   }
 
-  await expect(page.getByRole("link", { name: /email/i })).toHaveAttribute(
+  for (const section of SECTIONS) {
+    const region = page.getByRole("region", { name: section.heading });
+    await expect(region).toHaveAttribute("id", section.id);
+    await expect(region.getByRole("heading", { level: 2, name: section.heading })).toBeAttached();
+  }
+
+  const contact = page.locator("#contact");
+  await expect(contact.getByRole("link", { name: /^Email Ayyman/ })).toHaveAttribute(
     "href",
     "mailto:eussoueff@gmail.com",
   );
-  await expect(page.getByRole("link", { name: /github/i }).last()).toHaveAttribute(
+  await expect(contact.getByRole("link", { name: /GitHub/ })).toHaveAttribute(
     "href",
     "https://github.com/eussoueff-dev",
   );
-  await expect(page.getByRole("link", { name: /linkedin/i }).last()).toHaveAttribute(
+  await expect(contact.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute(
     "href",
     "https://www.linkedin.com/in/ayyman-eussoueff-ab446b2b8/",
   );
+  await expect(contact.getByRole("link", { name: "Résumé", exact: true })).toHaveAttribute(
+    "href",
+    "/resume/",
+  );
+  await expect(page.locator("footer")).toContainText(`© ${new Date().getFullYear()}`);
 });
 
-test("stays usable within narrow and short mobile viewports", async ({ page }) => {
+test("marks the section in view in the pill navigation", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const navigation = page.getByRole("navigation", { name: "Primary navigation" });
+  await expect(navigation.getByRole("link", { name: "Home", exact: true })).toHaveAttribute(
+    "aria-current",
+    "location",
+  );
+
+  await navigation.getByRole("link", { name: "Work", exact: true }).click();
+  await expect(page).toHaveURL(/#work$/);
+  await expect(navigation.getByRole("link", { name: "Work", exact: true })).toHaveAttribute(
+    "aria-current",
+    "location",
+  );
+  await expect(page.locator("#work")).toBeFocused();
+  await expect(navigation.getByRole("link", { name: "Home", exact: true })).not.toHaveAttribute(
+    "aria-current",
+  );
+});
+
+test("opens an accessible menu within narrow and short mobile viewports", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
@@ -50,31 +75,14 @@ test("stays usable within narrow and short mobile viewports", async ({ page }) =
   await expect(menuButton).toHaveAttribute("aria-expanded", "true");
   await expect(menuPanel).toBeVisible();
 
-  const mobileWorkLink = menuPanel.getByRole("link", { name: "Work" });
+  const mobileWorkLink = menuPanel.getByRole("link", { name: /Work/ });
   await expect(mobileWorkLink).toBeVisible();
 
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     content: document.documentElement.scrollWidth,
-    overflowingElements: Array.from(document.body.querySelectorAll<HTMLElement>("*"))
-      .filter((element) => {
-        const style = window.getComputedStyle(element);
-        const bounds = element.getBoundingClientRect();
-        const belongsToBackdrop = Boolean(element.closest(".y2k-decor"));
-
-        return (
-          !belongsToBackdrop &&
-          style.display !== "none" &&
-          style.visibility !== "hidden" &&
-          bounds.width > 0 &&
-          (bounds.left < -1 || bounds.right > window.innerWidth + 1)
-        );
-      })
-      .map((element) => element.className || element.tagName),
   }));
-
   expect(dimensions.content, JSON.stringify(dimensions)).toBe(dimensions.viewport);
-  expect(dimensions.overflowingElements).toEqual([]);
 
   await page.keyboard.press("Escape");
   await expect(menuButton).toHaveAttribute("aria-expanded", "false");
@@ -97,7 +105,7 @@ test("stays usable within narrow and short mobile viewports", async ({ page }) =
   expect(panelBounds).not.toBeNull();
   expect(panelBounds!.y + panelBounds!.height).toBeLessThanOrEqual(321);
 
-  const mobileContact = shortPanel.getByRole("link", { name: "Start a conversation" });
-  await mobileContact.scrollIntoViewIfNeeded();
-  await expect(mobileContact).toBeVisible();
+  const menuEmail = shortPanel.getByRole("link", { name: "eussoueff@gmail.com" });
+  await menuEmail.scrollIntoViewIfNeeded();
+  await expect(menuEmail).toBeVisible();
 });

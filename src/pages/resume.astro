@@ -1,46 +1,39 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import "@fontsource/space-mono/400.css";
+import "@fontsource/space-mono/700.css";
+
 import SiteNav from "../components/SiteNav.astro";
-import Dove from "../components/y2k/Dove.astro";
-import OrbitRings from "../components/y2k/OrbitRings.astro";
-import Sparkle from "../components/y2k/Sparkle.astro";
 import { NAVIGATION, PORTFOLIO } from "../data/portfolio";
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title="Resume / CV — Ayyman Eussoueff"
-  description="Ayyman Eussoueff's resume: software engineering, full-stack development, cloud and solutions engineering."
+  title="Résumé — Ayyman Eussoueff"
+  description="Ayyman Eussoueff's résumé: Diploma in IT student at Politeknik Ungku Omar, projects, awards, experience and skills."
+  scene={false}
 >
-  <SiteNav
-    items={NAVIGATION}
-    email={PORTFOLIO.links.email}
-    name={PORTFOLIO.profile.name}
-    initials={PORTFOLIO.profile.initials}
-  />
+  <SiteNav items={NAVIGATION} current="" />
   <main id="main-content" class="resume-main" tabindex="-1">
-    <div class="resume-decor y2k-decor" aria-hidden="true">
-      <span class="resume-decor__banner cobalt-banner">Curriculum vitae // 2026</span>
-      <span class="resume-decor__sparkle">
-        <Sparkle size={26} />
-      </span>
-      <span class="resume-decor__dove">
-        <Dove />
-      </span>
-      <span class="resume-decor__orbit">
-        <OrbitRings />
-      </span>
-    </div>
-    <div class="resume-controls">
-      <a href="/" class="resume-back">
-        ← Back to portfolio
-      </a>
-      <a href={PORTFOLIO.resumePdfUrl} class="resume-print" download>
-        Download PDF ↓
-      </a>
-      <button id="print-resume" type="button" class="resume-print">
-        Print / Save as PDF ↗
-      </button>
-    </div>
+    <header class="resume-top">
+      <p class="eyebrow eyebrow--serif resume-top__label">Curriculum vitae — 2026</p>
+      <div class="resume-controls">
+        <a href="/" class="pill pill--ghost resume-back">
+          <span aria-hidden="true">←</span> Back to portfolio
+        </a>
+        <a href={PORTFOLIO.resumePdfUrl} class="pill pill--lime" download>
+          Download PDF{" "}
+          <span class="pill__arrow" aria-hidden="true">
+            ↓
+          </span>
+        </a>
+        <button id="print-resume" type="button" class="pill pill--ghost">
+          Print / Save as PDF{" "}
+          <span class="pill__arrow" aria-hidden="true">
+            ↗
+          </span>
+        </button>
+      </div>
+    </header>
     <article class="resume-sheet" aria-labelledby="resume-name">
       <header class="resume-heading">
         <p class="resume-kicker">
@@ -200,91 +193,35 @@ import { NAVIGATION, PORTFOLIO } from "../data/portfolio";
 </script>
 <style>
   .resume-main {
+    --font-mono: "Space Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
     position: relative;
-    z-index: var(--z-10);
-    isolation: isolate;
     max-width: 68rem;
     margin: 0 auto;
-    padding: 7.5rem 1.15rem 5rem;
+    padding: calc(var(--nav-height) + 2.5rem) var(--gutter) 5rem;
+    color: var(--cream);
   }
-  /* Decorative collage frame (hidden in print and forced colors by y2k.css) */
-  .resume-decor {
+  .resume-top {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin: 0 0 1rem;
-  }
-  .resume-decor__banner {
-    --tilt: -1.5deg;
-    padding: 0.35rem 0.75rem;
-    font: 700 0.72rem/1.4 var(--font-mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .resume-decor__sparkle {
-    color: var(--cobalt);
-  }
-  .resume-decor__dove {
-    color: var(--black);
-  }
-  .resume-decor__orbit {
-    position: absolute;
-    top: 4.5rem;
-    right: -7rem;
-    z-index: var(--z-0);
-    width: min(30rem, 80vw);
-    color: var(--black);
-    opacity: 0.4;
-  }
-  .resume-controls {
-    --paper: var(--black);
-    --color-ink: var(--white);
-    --color-muted: rgba(255, 255, 255, 0.76);
-    --color-accent: var(--white);
-    --color-line: rgba(255, 255, 255, 0.3);
-    position: relative;
-    z-index: var(--z-10);
-    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    margin: 0 0 1.4rem;
-    padding: 0.75rem;
+    gap: 1rem 1.5rem;
+    margin: 0 0 1.5rem;
+  }
+  .resume-top__label {
+    color: var(--sage);
+    font-size: 1.35rem;
+  }
+  .resume-controls {
+    display: flex;
     flex-wrap: wrap;
-    background: var(--black);
-    color: var(--white);
+    gap: 0.6rem;
   }
-  .resume-back,
-  .resume-print {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.75rem;
-    padding: 0.6rem 0.95rem;
-    border: 2px solid var(--black);
-    border-radius: 0;
-    color: var(--black);
-    background: var(--white);
-    font: 700 0.74rem/1.3 var(--font-mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .resume-print {
-    border-color: var(--cobalt);
-    color: var(--white);
-    background: var(--cobalt);
-  }
-  .resume-back:hover,
-  .resume-print:hover {
-    border-color: var(--white);
-    color: var(--black);
-    background: var(--white);
+  .resume-controls button {
+    font: inherit;
   }
   .resume-sheet {
     position: relative;
-    z-index: var(--z-10);
     color: #111;
     background: #fff;
     border-radius: 0;
@@ -324,7 +261,7 @@ import { NAVIGATION, PORTFOLIO } from "../data/portfolio";
     font-size: 0.78rem;
   }
   .resume-sheet a {
-    color: var(--cobalt);
+    color: #1f4d2c;
     text-underline-offset: 2px;
   }
   .resume-sheet section {
@@ -379,15 +316,16 @@ import { NAVIGATION, PORTFOLIO } from "../data/portfolio";
   }
   .resume-bottom-note {
     position: relative;
-    z-index: var(--z-10);
     margin: 1.6rem 0 0;
     text-align: center;
     font: 0.78rem/1.6 var(--font-mono);
-    color: var(--color-muted);
+    color: var(--cream-dim);
   }
   @media screen {
     .resume-sheet {
-      box-shadow: 10px 10px 0 var(--cobalt);
+      border: 0;
+      border-radius: var(--radius-md);
+      box-shadow: 0 2.5rem 5rem -2rem rgba(0, 0, 0, 0.6);
     }
   }
   @media print {
@@ -401,7 +339,9 @@ import { NAVIGATION, PORTFOLIO } from "../data/portfolio";
     }
     :global(.site-header),
     :global(.skip-link),
-    .resume-controls,
+    :global(.grain),
+    :global(.cursor),
+    .resume-top,
     .resume-bottom-note {
       display: none !important;
     }

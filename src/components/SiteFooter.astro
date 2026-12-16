@@ -1,0 +1,70 @@
+---
+import { PORTFOLIO } from "../data/portfolio";
+
+const year = new Date().getFullYear();
+const [first, ...rest] = PORTFOLIO.profile.name.split(" ");
+---
+
+<footer class="site-footer">
+  <p class="site-footer__mark" aria-hidden="true">
+    <span>{first}</span> <em>{rest.join(" ")}</em>
+  </p>
+  <div class="site-footer__row">
+    <p>
+      © {year} {PORTFOLIO.profile.name}
+    </p>
+    <p>Built with Astro, GSAP and a hand-written WebGL shader.</p>
+    <a href="#main-content" class="site-footer__top">
+      Back to top ↑
+    </a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    padding: clamp(3rem, 8vw, 6rem) var(--gutter) 1.5rem;
+    overflow: hidden;
+    color: var(--cream);
+    background: var(--forest-950);
+  }
+
+  .site-footer__mark {
+    margin: 0 0 clamp(1.5rem, 4vw, 3rem);
+    font-family: var(--font-serif);
+    font-size: clamp(3.4rem, 15.5vw, 17rem);
+    line-height: 0.82;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  .site-footer__mark em {
+    color: var(--lime);
+  }
+
+  .site-footer__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(236, 228, 210, 0.16);
+    color: var(--cream-dim);
+    font-size: 0.85rem;
+  }
+
+  .site-footer__row p {
+    margin: 0;
+  }
+
+  .site-footer__top {
+    color: var(--cream);
+  }
+
+  @media (max-width: 43.99rem) {
+    .site-footer__mark {
+      font-size: 14.5vw;
+    }
+  }
+</style>

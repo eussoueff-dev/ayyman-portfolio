@@ -1,0 +1,129 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { PORTFOLIO } from "../../data/portfolio";
+import Split from "../Split.astro";
+import ProjectCard from "./ProjectCard.astro";
+
+const { projects, experiments } = PORTFOLIO;
+const images = import.meta.glob<{ default: ImageMetadata }>("../../assets/work/*.png", {
+  eager: true,
+});
+const previews = experiments
+  .filter((experiment) => experiment.image)
+  .map((experiment) => ({
+    key: experiment.title,
+    source: images[`../../assets/work/${experiment.image}`]?.default,
+  }));
+
+const primaryLink = (experiment: (typeof experiments)[number]) =>
+  experiment.caseStudy ?? experiment.live?.href ?? experiment.repository?.href ?? null;
+---
+
+<section class="work" id="work" aria-labelledby="work-heading" data-nav="work">
+  <header class="work__head">
+    <p class="eyebrow">
+      <span class="work__count">02</span> Selected work
+    </p>
+    <h2 class="work__title" id="work-heading" data-split>
+      <Split text="Ideas, made / *working.*" />
+    </h2>
+    <p class="work__note" data-reveal>
+      Three projects in detail, then a shelf of smaller experiments. Each one says what it is, what
+      I did, what it is built with, and where you can see it.
+    </p>
+  </header>
+
+  <div class="work__stack">
+    {projects.map((project) => (
+      <ProjectCard project={project} />
+    ))}
+  </div>
+
+  <div class="experiments" id="experiments">
+    <header class="experiments__head">
+      <h3 class="experiments__title" data-split>
+        <Split text="Other *experiments*" />
+      </h3>
+      <p data-reveal>Prototypes, hackathon builds and tools I made to learn something.</p>
+    </header>
+
+    <ol class="experiments__list" role="list" data-experiments>
+      {experiments.map((experiment, index) => {
+        const href = primaryLink(experiment);
+        const external = href?.startsWith("https://");
+        return (
+          <li
+            class="experiment"
+            data-reveal
+            data-preview={experiment.image ? experiment.title : undefined}
+          >
+            <span class="experiment__index">{String(index + 1).padStart(2, "0")}</span>
+            <h4 class="experiment__title">
+              {href ? (
+                <a
+                  class="experiment__link"
+                  href={href}
+                  {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                >
+                  {experiment.title}
+                </a>
+              ) : (
+                experiment.title
+              )}
+            </h4>
+            <p class="experiment__summary">{experiment.summary}</p>
+            <ul class="experiment__stack" role="list">
+              {experiment.stack.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <div class="experiment__actions">
+              {experiment.caseStudy && <a href={experiment.caseStudy}>Case study →</a>}
+              {experiment.live && (
+                <a href={experiment.live.href} target="_blank" rel="noreferrer">
+                  {experiment.live.label} ↗
+                </a>
+              )}
+              {experiment.repository && (
+                <a href={experiment.repository.href} target="_blank" rel="noreferrer">
+                  GitHub ↗
+                </a>
+              )}
+              {!experiment.live && !experiment.repository && (
+                <span class="experiment__private">Private repository</span>
+              )}
+            </div>
+          </li>
+        );
+      })}
+      <li class="experiment experiment--next" data-reveal>
+        <span class="experiment__index">0{experiments.length + 1}</span>
+        <h4 class="experiment__title">Next experiment</h4>
+        <p class="experiment__summary">
+          Reserved for what I build next — machine learning and computer vision are high on the
+          list.
+        </p>
+        <span class="placeholder-note">In progress</span>
+      </li>
+    </ol>
+
+    <div class="experiments__preview" data-experiment-preview aria-hidden="true">
+      {previews.map(
+        (preview) =>
+          preview.source && (
+            <Image
+              src={preview.source}
+              alt=""
+              widths={[480, 720]}
+              sizes="22rem"
+              format="webp"
+              quality={75}
+              loading="lazy"
+              data-preview-key={preview.key}
+            />
+          ),
+      )}
+    </div>
+  </div>
+</section>

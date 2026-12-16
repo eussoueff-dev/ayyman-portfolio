@@ -1,7 +1,7 @@
 export const SITE_META = {
   name: "Ayyman Eussoueff",
-  title: "Full-Stack Developer | DevOps & Cloud",
+  title: "Software Developer",
   canonicalUrl: "https://ayyman.my",
   description:
-    "The portfolio of Ayyman Eussoueff, a full-stack developer focused on DevOps and cloud engineering in Kuala Lumpur.",
+    "Ayyman Eussoueff is a software developer in Kuala Lumpur who builds digital experiences, explores emerging technologies and turns ideas into working products.",
 } as const;

@@ -1,0 +1,97 @@
+---
+import { PORTFOLIO } from "../../data/portfolio";
+
+const { profile } = PORTFOLIO;
+const headline = "Building the next possibility.";
+
+// Each word opens with an italic serif capital, set against condensed sans capitals.
+const lines = [
+  ["Building", "the"],
+  ["Next", "Possibility."],
+];
+---
+
+<section
+  class="hero"
+  id="home"
+  aria-labelledby="hero-heading"
+  data-hero
+  data-nav="home"
+  data-scene-visible
+>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="hero__top" data-hero-out>
+    <p class="hero__brand" data-hero-in>
+      <span class="hero__brand-name">{profile.name}</span>
+      <span class="hero__brand-role">
+        {profile.title} — <em>in progress</em>
+      </span>
+    </p>
+    <p class="hero__clock" data-hero-in>
+      <span>Kuala Lumpur</span>
+      <time data-clock>GMT+8</time>
+    </p>
+  </div>
+
+  <div class="hero__body">
+    <div class="hero__intro" data-hero-out>
+      <p class="hero__eyebrow eyebrow" data-hero-in>
+        <span class="dot" aria-hidden="true"></span>
+        {profile.availability}
+      </p>
+      <p class="hero__lede" data-hero-in>
+        {profile.positioning}
+      </p>
+      <div class="hero__actions" data-hero-in>
+        <a class="pill pill--lime" href="#work" data-magnetic>
+          Explore work{" "}
+          <span class="pill__arrow" aria-hidden="true">
+            ↓
+          </span>
+        </a>
+        <a class="pill pill--ghost" href="#contact" data-magnetic>
+          Get in touch{" "}
+          <span class="pill__arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <h1 class="hero__title" id="hero-heading">
+      <span class="sr-only">{headline}</span>
+      <span class="hl" aria-hidden="true">
+        {lines.map((words, lineIndex) => (
+          <Fragment>
+            <span class="hl-line">
+              {words.map((word, wordIndex) => (
+                <Fragment>
+                  <span class="hl-word">
+                    {Array.from(word.toUpperCase()).map((letter, letterIndex) => (
+                      <span class:list={["hl-letter", letterIndex === 0 && "is-swash"]}>
+                        <span class="hl-letter__in">{letter}</span>
+                      </span>
+                    ))}
+                  </span>
+                  {wordIndex < words.length - 1 ? " " : ""}
+                </Fragment>
+              ))}
+            </span>
+            {lineIndex < lines.length - 1 ? " " : ""}
+          </Fragment>
+        ))}
+      </span>
+    </h1>
+  </div>
+
+  <div class="hero__foot" data-hero-out>
+    <a class="hero__scroll" href="#about" data-hero-in>
+      <span class="hero__scroll-line" aria-hidden="true"></span>
+      Scroll to explore
+    </a>
+    <p class="hero__index" data-hero-in>
+      Portfolio — 2026
+    </p>
+  </div>
+</section>

@@ -1,0 +1,103 @@
+---
+import { PORTFOLIO } from "../../data/portfolio";
+import Split from "../Split.astro";
+
+const { links, profile } = PORTFOLIO;
+const email = links.email.replace("mailto:", "");
+---
+
+<section
+  class="contact"
+  id="contact"
+  aria-labelledby="contact-heading"
+  data-nav="contact"
+  data-scene-visible
+>
+  <div class="contact__inner">
+    <p class="eyebrow">
+      <span class="work__count">05</span> Contact
+    </p>
+    <h2 class="contact__title" id="contact-heading" data-split>
+      <Split text="Have an idea? / Let's *build* it." />
+    </h2>
+
+    <div class="contact__grid">
+      <div class="contact__primary" data-reveal>
+        <p class="contact__label">Write to me</p>
+        <a class="contact__email" href={links.email} aria-label={`Email Ayyman at ${email}`}>
+          {email}
+        </a>
+        <div class="contact__actions">
+          <a class="pill pill--lime" href={links.email} data-magnetic>
+            Start a conversation{" "}
+            <span class="pill__arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+          <button
+            class="pill pill--ghost"
+            type="button"
+            data-copy={email}
+            data-copy-status="#copy-status"
+            hidden
+          >
+            <span data-copy-label>Copy email</span>
+          </button>
+        </div>
+        <p class="sr-only" id="copy-status" role="status"></p>
+      </div>
+
+      <ul class="contact__links" role="list" data-reveal>
+        <li>
+          <a href={links.linkedin} target="_blank" rel="noreferrer">
+            <span>LinkedIn</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href={links.github} target="_blank" rel="noreferrer">
+            <span>GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href={PORTFOLIO.resumeUrl}>
+            <span>Résumé</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href={PORTFOLIO.resumePdfUrl} download>
+            <span>Résumé PDF</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </li>
+      </ul>
+
+      <dl class="contact__meta" data-reveal>
+        <div>
+          <dt>Status</dt>
+          <dd>
+            <span class="dot" aria-hidden="true"></span> {profile.availability}
+          </dd>
+        </div>
+        <div>
+          <dt>Based in</dt>
+          <dd>{profile.location}</dd>
+        </div>
+        <div>
+          <dt>Local time</dt>
+          <dd>
+            <time data-clock>GMT+8</time> · GMT+8
+          </dd>
+        </div>
+        <div>
+          <dt>Portfolio</dt>
+          <dd>
+            <a href={links.site}>ayyman.my</a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

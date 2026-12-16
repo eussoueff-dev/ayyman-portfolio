@@ -86,6 +86,7 @@ export const CASE_STUDIES = [
         ],
         bullets: [
           "Public quotation intake connected to client and project records.",
+          "AI-powered features: PDF document reading, customer service assistance, and dashboard summarisation.",
           "Role-aware workflows for Admin/Clerk, Site Supervisor, and Top Management.",
           "Project progress, supervisor assignment, schedules, inventory, expenses, and payments.",
           "Quotation, invoice, and receipt publication with document history.",
