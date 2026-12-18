@@ -1,0 +1,716 @@
+/* ========================================================================================== */
+/* Gen 3 GBA Theme for the Classic Portfolio Page                                              */
+/* Matches the playable Gen 3 RPG overworld palette, typography, borders, and pixel bevels.    */
+/* ========================================================================================== */
+
+:root {
+  --gba-bg-deep: #142e20;
+  --gba-bg-mid: #1c422c;
+  --gba-hud: #183628;
+  --gba-header: #245840;
+  --gba-border: #1c3430;
+  --gba-inner-border: #88c098;
+  --gba-cream: #f8f6ec;
+  --gba-cream-soft: #eeeada;
+  --gba-ink: #182420;
+  --gba-muted: #465e52;
+  --gba-grass: #78c858;
+  --gba-grass-bright: #a8ec88;
+  --gba-grass-dark: #4a9232;
+  --gba-gold: #f4c438;
+  --gba-gold-bg: #fdf0b8;
+  --gba-gold-border: #b48418;
+  --gba-red: #e85848;
+  --gba-red-dark: #a82c24;
+  --gba-shadow: 6px 6px 0 rgba(8, 22, 14, 0.52);
+
+  /* Override base tokens so Classic Portfolio shares the exact Gen 3 palette */
+  --forest-950: #142e20;
+  --forest-900: #183628;
+  --forest-800: #204a34;
+  --forest-700: #245840;
+  --cream: #f8f6ec;
+  --cream-dim: rgba(244, 248, 236, 0.8);
+  --paper: #f8f6ec;
+  --paper-deep: #ece8d6;
+  --ink: #182420;
+  --grey-ink: #465e52;
+  --lime: #78c858;
+  --lime-deep: #4a9232;
+  --font-serif: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  background-color: var(--gba-bg-mid);
+  background-image:
+    linear-gradient(rgba(120, 200, 88, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 200, 88, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--gba-cream);
+  font-family: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.grain {
+  display: none;
+}
+
+/* ========================================================================================== */
+/* Top Navigation (matches .rpg-hud)                                                           */
+/* ========================================================================================== */
+
+.site-header {
+  background: var(--gba-hud);
+  border-bottom: 3px solid #0e2018;
+  box-shadow: 0 4px 0 rgba(8, 20, 14, 0.35);
+  pointer-events: auto;
+}
+
+.nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  justify-content: space-between;
+  padding: 0.55rem var(--gutter);
+}
+
+.nav__logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 6px;
+  background: var(--gba-header);
+  color: var(--gba-grass-bright);
+  border: 2px solid var(--gba-grass);
+  box-shadow: inset 0 -2px 0 #143624;
+  font-family: "Space Mono", monospace;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.nav__logo:hover {
+  background: var(--gba-grass);
+  color: #102418;
+}
+
+.nav__track {
+  padding: 0.25rem;
+  border-radius: 6px;
+  background: #10241a;
+  border: 2px solid #3c6c52;
+  box-shadow: none;
+}
+
+.nav__indicator {
+  display: none;
+}
+
+.nav__link {
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: 4px;
+  background: #224836;
+  color: #dcece0;
+  border: 2px solid #3e7054;
+  box-shadow: inset 0 -2px 0 #142e22;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.nav__link:hover {
+  background: #2c5e46;
+  color: #ffffff;
+}
+
+.nav__link[aria-current="location"] {
+  background: var(--gba-grass);
+  color: #102216;
+  border-color: #d8f8b8;
+  box-shadow: inset 0 -2px 0 var(--gba-grass-dark);
+}
+
+.nav__rpg {
+  min-height: 2.3rem;
+  padding: 0 0.9rem;
+  border-radius: 4px;
+  background: var(--gba-red);
+  color: #ffffff;
+  border: 2px solid #ffb8a8;
+  box-shadow: inset 0 -2px 0 var(--gba-red-dark);
+  font-size: 0.72rem;
+}
+
+.nav__rpg:hover {
+  background: #f46c5c;
+  color: #ffffff;
+}
+
+.nav__toggle {
+  border-radius: 6px;
+  background: var(--gba-header);
+  color: var(--gba-cream);
+  border: 2px solid var(--gba-grass);
+}
+
+/* ========================================================================================== */
+/* Shared GBA Buttons & Pills                                                                  */
+/* ========================================================================================== */
+
+.pill {
+  border-radius: 6px !important;
+  border: 2px solid #102018 !important;
+  font-family: "Space Mono", monospace !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: transform 100ms ease, background-color 120ms ease;
+}
+
+.pill--lime {
+  background: var(--gba-grass) !important;
+  color: #102418 !important;
+  border-color: #d8f8b8 !important;
+  box-shadow: inset 0 -3px 0 var(--gba-grass-dark), 3px 3px 0 rgba(8, 22, 14, 0.45) !important;
+}
+
+.pill--lime:hover {
+  background: #8ee06c !important;
+  transform: translateY(-1px);
+}
+
+.pill--ghost {
+  background: var(--gba-cream) !important;
+  color: var(--gba-ink) !important;
+  border-color: var(--gba-border) !important;
+  box-shadow: inset 0 -3px 0 #c8c0a8, 3px 3px 0 rgba(8, 22, 14, 0.45) !important;
+}
+
+.pill--ghost:hover {
+  background: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+.eyebrow,
+.work__count {
+  font-family: "Space Mono", monospace !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.dot {
+  border-radius: 2px !important;
+  background: var(--gba-grass-bright) !important;
+}
+
+/* ========================================================================================== */
+/* Hero Section — Gen 3 Trainer Welcome Stage                                                  */
+/* ========================================================================================== */
+
+.hero {
+  min-height: auto;
+  padding: 5.5rem var(--gutter) 3.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: var(--gba-cream);
+}
+
+.hero__shade {
+  display: none;
+}
+
+.hero__top {
+  min-height: auto;
+  padding: 0.75rem 1.1rem;
+  background: var(--gba-hud);
+  border: 3px solid var(--gba-grass);
+  border-radius: 8px;
+  box-shadow: var(--gba-shadow);
+  margin-bottom: 2rem;
+}
+
+.hero__body {
+  padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
+  gap: 2rem;
+  background: var(--gba-cream);
+  color: var(--gba-ink);
+  border: 4px solid var(--gba-border);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 3px var(--gba-inner-border),
+    var(--gba-shadow);
+}
+
+.hero__intro {
+  align-self: flex-start;
+  width: min(100%, 42rem);
+}
+
+.hero__eyebrow {
+  color: var(--gba-header) !important;
+}
+
+.hero__lede {
+  color: var(--gba-ink);
+  font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+  line-height: 1.6;
+}
+
+.hero__title {
+  margin-left: 0;
+  font-size: clamp(2rem, 5.2vw, 4.2rem) !important;
+  font-stretch: normal !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+  color: var(--gba-header);
+  text-shadow: 3px 3px 0 #cfe4c4;
+}
+
+.hl-line {
+  white-space: normal;
+}
+
+.hl-letter.is-swash {
+  font-family: "Space Mono", monospace !important;
+  font-style: normal !important;
+  font-size: 1em !important;
+  font-weight: 700 !important;
+  line-height: inherit !important;
+  color: var(--gba-red);
+}
+
+.hero__foot {
+  margin-top: 1.5rem;
+  color: var(--gba-grass-bright);
+}
+
+/* ========================================================================================== */
+/* About Section — GBA Trainer Profile Window                                                  */
+/* ========================================================================================== */
+
+.about {
+  padding: 2rem var(--gutter) 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about__panel {
+  background: var(--gba-cream) !important;
+  color: var(--gba-ink) !important;
+  border: 4px solid var(--gba-border) !important;
+  border-radius: 10px !important;
+  box-shadow:
+    inset 0 0 0 3px var(--gba-inner-border),
+    var(--gba-shadow) !important;
+  padding: clamp(1.5rem, 3vw, 2.75rem) !important;
+}
+
+.about__label {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  background: var(--gba-header);
+  color: var(--gba-grass-bright) !important;
+  border: 2px solid var(--gba-border);
+  border-radius: 4px;
+  font-style: normal !important;
+}
+
+.about__title,
+.work__title,
+.experiments__title,
+.experience__title,
+.skills__title,
+.contact__title {
+  font-family: "Space Mono", monospace !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.about__title em,
+.work__title em,
+.experiments__title em,
+.experience__title em,
+.skills__title em,
+.contact__title em {
+  font-style: normal !important;
+  color: var(--gba-red) !important;
+}
+
+.about__arch {
+  border-radius: 8px !important;
+  border: 4px solid var(--gba-border) !important;
+  box-shadow: 5px 5px 0 rgba(20, 44, 30, 0.35);
+}
+
+.about__badge {
+  display: none;
+}
+
+.about__lead {
+  color: var(--gba-ink) !important;
+  font-weight: 700;
+}
+
+.about__text,
+.about__portrait figcaption,
+.about__portrait figcaption span {
+  color: #2c4036 !important;
+  opacity: 1 !important;
+}
+
+.about__facts div {
+  background: var(--gba-cream-soft);
+  border: 2px solid #88a894 !important;
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem !important;
+}
+
+.about__facts dt {
+  color: var(--gba-header) !important;
+  font-weight: 700;
+}
+
+.about__facts dd {
+  color: var(--gba-ink) !important;
+}
+
+.about__marquee {
+  margin-top: 2rem;
+  border-top: 3px solid var(--gba-border) !important;
+  border-bottom: 3px solid var(--gba-border) !important;
+  background: var(--gba-hud);
+  color: var(--gba-grass-bright);
+  border-radius: 6px;
+}
+
+/* ========================================================================================== */
+/* Work & Experiments — GBA Project Dossiers                                                   */
+/* ========================================================================================== */
+
+.work,
+.experience,
+.skills,
+.contact {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem var(--gutter) !important;
+  background: transparent !important;
+  color: var(--gba-cream) !important;
+}
+
+.work__head,
+.experience__head,
+.skills__head {
+  padding: 1.5rem 1.75rem;
+  background: var(--gba-hud);
+  border: 3px solid var(--gba-grass);
+  border-radius: 8px;
+  box-shadow: var(--gba-shadow);
+  margin-bottom: 2rem !important;
+}
+
+.work__head .eyebrow,
+.experience__head .eyebrow,
+.skills__head .eyebrow {
+  color: var(--gba-grass-bright) !important;
+}
+
+.work__head .work__note,
+.experience__head .experience__note,
+.skills__head .skills__note {
+  color: #dcece0 !important;
+  opacity: 1 !important;
+}
+
+.work__head .work__title,
+.experience__head .experience__title,
+.skills__head .skills__title {
+  color: var(--gba-cream) !important;
+}
+
+.work__head .work__title em,
+.experience__head .experience__title em,
+.skills__head .skills__title em {
+  color: var(--gba-gold) !important;
+}
+
+.project,
+.project--forest,
+.project--olive,
+.project--moss {
+  position: static !important;
+  top: auto !important;
+  background: var(--gba-cream) !important;
+  color: var(--gba-ink) !important;
+  border: 4px solid var(--gba-border) !important;
+  border-radius: 10px !important;
+  box-shadow:
+    inset 0 0 0 3px var(--gba-inner-border),
+    var(--gba-shadow) !important;
+  padding: clamp(1.25rem, 2.8vw, 2.25rem) !important;
+}
+
+.project--forest .project__inner,
+.project--olive .project__inner,
+.project--moss .project__inner,
+.project__panel,
+.project__inner,
+.project__content,
+.project__aside,
+.project__details {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--gba-ink) !important;
+}
+
+.project * {
+  color: inherit;
+}
+
+.project__meta,
+.project__summary,
+.project__detail,
+.project__role,
+.project__contributions,
+.project__note,
+.placeholder-note {
+  color: #2c4036 !important;
+  opacity: 1 !important;
+}
+
+.project dt,
+.project h4,
+.project__label,
+.project__sublabel {
+  color: var(--gba-header) !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+.project__title {
+  font-family: "Space Mono", monospace !important;
+  font-weight: 700 !important;
+  color: var(--gba-header) !important;
+}
+
+.project__media,
+.project__frame {
+  border: 3px solid var(--gba-border) !important;
+  border-radius: 6px !important;
+  background: #14241c !important;
+}
+
+.project .tags li,
+.experiment__stack li,
+.tags--dark li {
+  background: #e2ecd8 !important;
+  color: #1c3424 !important;
+  border: 2px solid #406850 !important;
+  border-radius: 4px !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+}
+
+.project__recognition li {
+  background: var(--gba-gold-bg) !important;
+  color: #543804 !important;
+  border: 2px solid var(--gba-gold-border) !important;
+  border-radius: 4px !important;
+  padding: 0.25rem 0.55rem !important;
+  font-weight: 700;
+}
+
+.experiments {
+  margin-top: 3rem;
+  padding: clamp(1.25rem, 2.8vw, 2.25rem);
+  background: var(--gba-cream);
+  color: var(--gba-ink);
+  border: 4px solid var(--gba-border);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 3px var(--gba-inner-border),
+    var(--gba-shadow);
+}
+
+.experiment {
+  border-color: #9ab8a4 !important;
+  color: var(--gba-ink) !important;
+  opacity: 1 !important;
+}
+
+.experiment__title,
+.experiment__link {
+  color: var(--gba-ink) !important;
+  font-weight: 700;
+}
+
+.experiment__summary,
+.experiments__head p {
+  color: #2c4036 !important;
+  opacity: 1 !important;
+}
+
+.experiment__index {
+  color: var(--gba-header) !important;
+  font-weight: 700;
+}
+
+.experiment__actions a {
+  display: inline-flex;
+  padding: 0.25rem 0.6rem;
+  background: var(--gba-header);
+  color: #ffffff !important;
+  border: 2px solid var(--gba-border);
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.experiment__actions a:hover {
+  background: #327a56;
+}
+
+/* ========================================================================================== */
+/* Experience, Ledgers & Skills — GBA Guild & Pokedex Cards                                    */
+/* ========================================================================================== */
+
+.timeline__item,
+.ledger,
+.skill-group {
+  background: var(--gba-cream) !important;
+  color: var(--gba-ink) !important;
+  border: 4px solid var(--gba-border) !important;
+  border-radius: 10px !important;
+  box-shadow:
+    inset 0 0 0 3px var(--gba-inner-border),
+    var(--gba-shadow) !important;
+  padding: 1.5rem !important;
+}
+
+.timeline__type {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  background: var(--gba-header) !important;
+  color: var(--gba-grass-bright) !important;
+  border: 2px solid var(--gba-border);
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.timeline__role,
+.ledger__title,
+.skill-group__title {
+  font-family: "Space Mono", monospace !important;
+  font-weight: 700 !important;
+  color: var(--gba-header) !important;
+}
+
+.timeline__org,
+.timeline__desc,
+.ledger p,
+.skill-group__note,
+.skill__evidence {
+  color: var(--gba-muted) !important;
+}
+
+.skills__ticker {
+  background: var(--gba-hud) !important;
+  border: 3px solid var(--gba-grass) !important;
+  border-radius: 6px;
+  color: var(--gba-grass-bright) !important;
+  margin-bottom: 2rem;
+}
+
+.skills__ticker-track,
+.skills__ticker-track span {
+  color: #e4f8d8 !important;
+  opacity: 1 !important;
+}
+
+.skills__ticker-sep {
+  color: var(--gba-gold) !important;
+}
+
+.skill {
+  border-color: #a8c4b0 !important;
+}
+
+.skill__name {
+  color: var(--gba-ink) !important;
+  font-weight: 700;
+}
+
+/* ========================================================================================== */
+/* Contact & Footer — Harbor Post Office Style                                                 */
+/* ========================================================================================== */
+
+.contact__inner {
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  background: var(--gba-cream);
+  color: var(--gba-ink);
+  border: 4px solid var(--gba-border);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 3px var(--gba-inner-border),
+    var(--gba-shadow);
+}
+
+.contact__inner .eyebrow,
+.contact__label {
+  color: var(--gba-header) !important;
+}
+
+.contact__meta,
+.contact__meta div {
+  border-color: #9ab8a4 !important;
+}
+
+.contact__meta dt {
+  color: var(--gba-header) !important;
+  font-weight: 700;
+  opacity: 1 !important;
+}
+
+.contact__meta dd {
+  color: var(--gba-ink) !important;
+  font-weight: 700;
+  opacity: 1 !important;
+}
+
+.contact__email {
+  color: var(--gba-ink) !important;
+  font-family: "Space Mono", monospace !important;
+  font-weight: 700;
+}
+
+.contact__links a {
+  background: var(--gba-cream-soft);
+  border: 2px solid var(--gba-border) !important;
+  border-radius: 6px;
+  padding: 0.75rem 1rem !important;
+  color: var(--gba-ink) !important;
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 #c8c0a8;
+}
+
+.contact__links a:hover {
+  background: var(--gba-grass) !important;
+  color: #102418 !important;
+}
+
+.site-footer {
+  background: var(--gba-bg-deep) !important;
+  border-top: 4px solid var(--gba-grass);
+  color: var(--gba-cream) !important;
+}
+
+.site-footer__mark {
+  font-family: "Space Mono", monospace !important;
+  font-weight: 700 !important;
+  font-size: clamp(2.2rem, 8vw, 6.5rem) !important;
+}
+
+.site-footer__mark em {
+  font-style: normal !important;
+  color: var(--gba-grass-bright) !important;
+}

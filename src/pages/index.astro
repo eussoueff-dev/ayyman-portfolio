@@ -1,4 +1,11 @@
 ---
+import "@fontsource/space-mono/400.css";
+import "@fontsource/space-mono/700.css";
+import profileImg from "../assets/identity/ayyman-profile.jpeg";
+import abbizoneImg from "../assets/work/abbizone-home.png";
+import annotationImg from "../assets/work/annotation-reviewer.png";
+import autoconstructImg from "../assets/work/autoconstruct-staff-login.png";
+import derivShieldImg from "../assets/work/deriv-shield.png";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteNav from "../components/SiteNav.astro";
 import About from "../components/home/About.astro";
@@ -7,12 +14,23 @@ import Experience from "../components/home/Experience.astro";
 import Hero from "../components/home/Hero.astro";
 import Skills from "../components/home/Skills.astro";
 import Work from "../components/home/Work.astro";
+import Gen3Portfolio from "../components/rpg/Gen3Portfolio";
 import { NAVIGATION } from "../data/portfolio";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/home.css";
+import "../styles/gba-theme.css";
+import "../styles/rpg.css";
+
+const rpgImages: Record<string, string> = {
+  "autoconstruct-staff-login.png": autoconstructImg.src,
+  "abbizone-home.png": abbizoneImg.src,
+  "annotation-reviewer.png": annotationImg.src,
+  "deriv-shield.png": derivShieldImg.src,
+};
 ---
 
-<BaseLayout>
+<BaseLayout scene={false}>
+  <Gen3Portfolio client:load images={rpgImages} profileImage={profileImg.src} />
   <SiteNav items={NAVIGATION} />
   <main id="main-content" tabindex="-1">
     <Hero />
@@ -24,3 +42,11 @@ import "../styles/home.css";
   </main>
   <SiteFooter />
 </BaseLayout>
+
+<style is:global>
+  html.rpg-active,
+  html.rpg-active body {
+    overflow: hidden;
+    height: 100dvh;
+  }
+</style>

@@ -38,6 +38,10 @@ const email = links.email.replace("mailto:", "");
       </ul>
     </div>
 
+    <a class="nav__rpg" href="/?mode=rpg" data-rpg-launch aria-label="Play Gen 3 RPG mode">
+      <span aria-hidden="true">▶</span> Play RPG
+    </a>
+
     <button
       class="nav__toggle"
       type="button"
@@ -90,6 +94,7 @@ const email = links.email.replace("mailto:", "");
             LinkedIn ↗
           </a>
           <a href={PORTFOLIO.resumeUrl}>Résumé →</a>
+          <a href="/?mode=rpg" data-rpg-launch>Play RPG ▶</a>
         </div>
       </div>
     </div>
@@ -143,6 +148,16 @@ const email = links.email.replace("mailto:", "");
   document.fonts?.ready.then(placeIndicator);
   window.addEventListener("resize", placeIndicator, { passive: true });
   requestAnimationFrame(() => nav?.classList.add("is-ready"));
+
+  /* Dual-mode RPG launcher ---------------------------------------------------------------- */
+  document.querySelectorAll<HTMLAnchorElement>("[data-rpg-launch]").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      if (window.location.pathname === "/") {
+        event.preventDefault();
+        window.dispatchEvent(new CustomEvent("portfolio:mode", { detail: { mode: "rpg" } }));
+      }
+    });
+  });
 
   /* Menu (small screens) ------------------------------------------------------------------ */
   if (toggle && menu) {

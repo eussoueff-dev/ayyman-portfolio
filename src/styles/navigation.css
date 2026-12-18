@@ -88,6 +88,31 @@
   outline-offset: 2px;
 }
 
+.nav__rpg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.9rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--forest-950);
+  color: var(--lime);
+  box-shadow: 0 0 0 1px rgba(182, 232, 92, 0.35);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.nav__rpg:hover {
+  background: var(--lime);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
 /* Lime highlight slides between pills; multiply keeps the label dark beneath it. */
 .nav__indicator {
   position: absolute;

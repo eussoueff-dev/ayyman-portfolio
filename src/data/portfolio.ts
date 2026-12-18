@@ -280,16 +280,6 @@ export const PORTFOLIO = {
         "Reviewing and refining AI-generated video annotations using the Pulse platform, focusing on data accuracy, chronological action descriptions and annotation guideline compliance.",
       focus: ["Data accuracy", "Action chronology", "Guideline compliance"],
     },
-    {
-      period: "5 months",
-      role: "Part-time Server",
-      organization: "Nando's TRX",
-      type: "Part-time",
-      location: "Kuala Lumpur",
-      description:
-        "Customer service in a fast-paced restaurant: keeping orders accurate and working closely with front-of-house colleagues while balancing my studies.",
-      focus: ["Customer service", "Teamwork", "Accuracy under pressure"],
-    },
   ],
   education: [
     {
